@@ -35,6 +35,11 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .hback:hover svg{transform:translateX(-3px)}
 .hback.arm{background:var(--red);color:#0a0a0a;border-left-color:var(--red)}
 @media(max-width:720px){.hback span{display:none}.hback{padding:0 8px}}
+.screen{scrollbar-width:none}.screen::-webkit-scrollbar{display:none;width:0}
+.mhint{position:fixed;left:50%;bottom:18px;translate:-50% 0;z-index:12;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--dim);font:600 10px var(--fm);letter-spacing:.2em;pointer-events:auto;transition:opacity .3s}
+.mhint svg{width:18px;height:18px;color:var(--y);animation:nudge 1.6s var(--ease2) infinite}
+@keyframes nudge{0%,100%{transform:translateY(-2px)}50%{transform:translateY(4px)}}
+.mhint.off{opacity:0;pointer-events:none}
 </style>
 </head>
 <body>
@@ -3116,6 +3121,16 @@ for(const a of document.querySelectorAll('#hBack,.topstrip .brand')) a.addEventL
   b.classList.add('arm'); b.querySelector('span').textContent=(inRoom?'Sair do canal?':'Há arquivos não salvos.'); b.setAttribute('aria-label',(inRoom?'Sair do canal?':'Há arquivos não salvos.')); sfx('err'); toast((inRoom?'Sair do canal?':'Há arquivos não salvos.')+' Clique de novo para confirmar.');
   clearTimeout(b._t); b._t=setTimeout(()=>{ b.classList.remove('arm'); b.querySelector('span').textContent='Hangar'; b.setAttribute('aria-label','Voltar ao hangar Astra Tools') },3500);
 });
+
+/* aviso de "rolar" nas telas iniciais quando o conteúdo passa da altura da tela */
+{
+  const sc=document.querySelector('.screen'), h=document.createElement('button');
+  h.type='button'; h.className='mhint off'; h.setAttribute('aria-label','Rolar para baixo'); h.innerHTML='ROLAR<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg>';
+  document.body.appendChild(h);
+  const upd=()=>{ const more = !sc.hidden && sc.scrollHeight - sc.clientHeight - sc.scrollTop > 40; h.classList.toggle('off', !more) };
+  sc.addEventListener('scroll',upd,{passive:true}); addEventListener('resize',upd); setInterval(upd,600); setTimeout(upd,300);
+  h.addEventListener('click',()=>sc.scrollBy({top:sc.clientHeight*.6,behavior:'smooth'}));
+}
 requestAnimationFrame(tick);
 
 /* ganchos para testes automáticos */

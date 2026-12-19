@@ -78,8 +78,34 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .hazard{height:6px;background:repeating-linear-gradient(-45deg,var(--y) 0 6px,transparent 6px 12px);opacity:.85}
 .stg{animation:rise .7s var(--ease) both}
 
-body{overflow-y:auto}
-html,body{height:auto;min-height:100%}
+html{height:auto;overflow-x:hidden;overflow-y:auto;scrollbar-width:none;scroll-behavior:smooth}
+html::-webkit-scrollbar{display:none;width:0}
+body{height:auto;min-height:100%;overflow:visible}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* trilho de rolagem no estilo Astra (no lugar da barra do navegador) */
+.rail{position:fixed;right:26px;top:84px;bottom:84px;width:34px;z-index:22;display:flex;flex-direction:column;align-items:center;gap:10px;transition:opacity .3s}
+.rail.off{opacity:0;pointer-events:none}
+.rail .trk{position:relative;flex:1;width:2px;background:rgba(236,235,230,.14);cursor:pointer}
+.rail .trk::before{content:'';position:absolute;left:-14px;right:-14px;top:0;bottom:0}
+.rail #thumb{position:absolute;left:-3px;width:8px;top:0;background:var(--y);box-shadow:0 0 10px rgba(255,229,0,.5);cursor:grab;clip-path:polygon(0 4px,4px 0,100% 0,100% calc(100% - 4px),calc(100% - 4px) 100%,0 100%)}
+.rail #thumb:active{cursor:grabbing}
+.rail .mk{position:absolute;left:-6px;width:14px;height:1px;background:rgba(236,235,230,.5);cursor:pointer}
+.rail .mk::after{content:'';position:absolute;left:-8px;right:-8px;top:-8px;bottom:-8px}
+.rail .mk span{position:absolute;right:22px;top:-7px;white-space:nowrap;font:600 10px var(--fm);letter-spacing:.1em;color:var(--dim);opacity:0;transform:translateX(6px);transition:opacity .2s,transform .2s;pointer-events:none;background:rgba(7,8,10,.85);padding:2px 6px}
+.rail .mk:hover span,.rail .mk.on span{opacity:1;transform:none}
+.rail .mk.on{background:var(--y);height:2px}
+.rail .mk.on span{color:var(--y)}
+.rail .pct{font:600 10px var(--fm);color:var(--dim);letter-spacing:.06em}
+.rail button{width:30px;height:30px;display:grid;place-items:center;color:var(--dim);border:1px solid var(--line2);transition:color .2s,border-color .2s}
+.rail button:hover{color:var(--y);border-color:var(--y)}
+.rail button svg{width:14px;height:14px}
+.more{position:fixed;left:50%;bottom:22px;translate:-50% 0;z-index:22;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--dim);font:600 10px var(--fm);letter-spacing:.2em;transition:opacity .35s,transform .35s}
+.more svg{width:18px;height:18px;color:var(--y);animation:nudge 1.6s var(--ease2) infinite}
+@keyframes nudge{0%,100%{transform:translateY(-2px)}50%{transform:translateY(4px)}}
+.more:hover{color:var(--ink)}
+.more.off{opacity:0;transform:translateY(10px);pointer-events:none}
+@media(max-width:820px){.rail{display:none}}
+@media(min-width:821px){.page{padding-right:calc(clamp(20px,5vw,64px) + 56px)}}
 body::before{content:'';position:fixed;left:0;right:0;top:0;height:62px;z-index:15;background:linear-gradient(#07080a 55%,rgba(7,8,10,0));pointer-events:none}
 .topstrip{z-index:20}.frame{z-index:21}
 .page{position:relative;z-index:10;min-height:100%;padding:86px clamp(20px,5vw,64px) 60px;max-width:1360px;margin:0 auto}
@@ -143,9 +169,9 @@ body::before{content:'';position:fixed;left:0;right:0;top:0;height:62px;z-index:
 </div>
 
 <main class="page">
-  <section class="hero">
+  <section class="hero" id="hero">
     <div>
-      <div class="m dim stg">HANGAR · v1.3.0</div>
+      <div class="m dim stg">HANGAR · v1.4.0</div>
       <h1 class="stg" style="animation-delay:.06s"><span id="h1a">Astra</span> <span class="y" id="h1b">Tools</span></h1>
       <p class="stg" style="animation-delay:.12s">Ferramentas simples e diretas que rodam inteiras no seu navegador. Seus arquivos, chamadas e segredos vão de aparelho para aparelho, sem passar por servidor nosso.</p>
       <div class="chips m stg" style="animation-delay:.18s"><span>sem conta</span><span>sem nuvem</span><span>código aberto no seu GitHub</span><span>PC e celular</span></div>
@@ -204,12 +230,19 @@ body::before{content:'';position:fixed;left:0;right:0;top:0;height:62px;z-index:
 #warp .bar i{display:block;height:100%;width:0;background:var(--y);transition:width .7s var(--ease2)}
 #warp.on .bar i{width:100%}
 </style>
-  <div class="sec m"><span><b>EM OPERAÇÃO</b> · 03</span></div>
+  <div class="sec m" id="secBay"><span><b>EM OPERAÇÃO</b> · 03</span></div>
   <section class="bay" id="bay"></section>
-  <div class="sec m"><span><b>EM OBRA</b> · PRÓXIMAS FERRAMENTAS</span></div>
+  <div class="sec m" id="secYard"><span><b>EM OBRA</b> · PRÓXIMAS FERRAMENTAS</span></div>
   <section class="yard" id="yard"></section>
-  <footer class="foot m"><span>ASTRA TOOLS · v1.3.0 · LAMPLIGHTER INDUSTRIES</span><span>Também da Lamplighter: <a id="nebLink" href="#" target="_blank" rel="noopener">Nebulosa Workspace ↗</a></span></footer>
+  <footer class="foot m" id="foot"><span>ASTRA TOOLS · v1.4.0 · LAMPLIGHTER INDUSTRIES</span><span>Também da Lamplighter: <a id="nebLink" href="#" target="_blank" rel="noopener">Nebulosa Workspace ↗</a></span></footer>
 </main>
+<nav class="rail" id="rail" aria-label="Rolagem do hangar">
+  <button type="button" id="rUp" aria-label="Subir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 15l6-6 6 6"/></svg></button>
+  <div class="trk" id="trk"><i id="thumb"></i></div>
+  <span class="pct" id="pct">000</span>
+  <button type="button" id="rDown" aria-label="Descer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></button>
+</nav>
+<button class="more" id="more" type="button" aria-label="Rolar para as ferramentas">ROLAR<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></button>
 <div id="prof" hidden role="dialog" aria-modal="true" aria-labelledby="profT">
   <div class="card">
     <div class="hazard"></div>
@@ -306,6 +339,34 @@ function warp(t){
   setTimeout(()=>{ location.href=t.href }, RM?100:900);
 }
 addEventListener('pageshow',()=>$('#warp').classList.remove('on'));
+
+/* trilho de rolagem */
+{
+  const de=document.documentElement, trk=$('#trk'), th=$('#thumb'), rail=$('#rail'), more=$('#more');
+  const SECS=[['hero','HANGAR'],['secBay','EM OPERAÇÃO'],['secYard','EM OBRA']];
+  const marks=SECS.map(([id,l])=>{ const m=document.createElement('i'); m.className='mk'; m.innerHTML='<span>'+l+'</span>'; m.addEventListener('click',e=>{ e.stopPropagation(); go(id) }); trk.appendChild(m); return m });
+  function go(id){ const el=document.getElementById(id); const y=id==='hero'?0:el.getBoundingClientRect().top+scrollY-80; scrollTo({top:y}); sfx('tick') }
+  function max(){ return Math.max(0,de.scrollHeight-innerHeight) }
+  function paint(){
+    const M=max(), H=trk.clientHeight; rail.classList.toggle('off',M<8);
+    const r=innerHeight/de.scrollHeight, h=Math.max(28,H*r), y=M? (scrollY/M)*(H-h):0;
+    th.style.height=h+'px'; th.style.transform='translateY('+y+'px)';
+    $('#pct').textContent=String(Math.round(M?scrollY/M*100:0)).padStart(3,'0');
+    let cur=0; SECS.forEach(([id],i)=>{ const el=document.getElementById(id); const top=id==='hero'?0:el.getBoundingClientRect().top+scrollY-80; marks[i].style.top=(M?Math.min(1,top/M):0)*H+'px'; if(id==='hero' || el.getBoundingClientRect().top < innerHeight*.55) cur=i });
+    marks.forEach((m,i)=>m.classList.toggle('on',i===cur));
+    more.classList.toggle('off', M<8 || scrollY>60);
+  }
+  addEventListener('scroll',paint,{passive:true}); addEventListener('resize',paint); setTimeout(paint,50); setTimeout(paint,900);
+  trk.addEventListener('click',e=>{ const b=trk.getBoundingClientRect(); scrollTo({top:(e.clientY-b.top)/b.height*max()}) });
+  let drag=null;
+  th.addEventListener('pointerdown',e=>{ e.preventDefault(); e.stopPropagation(); th.setPointerCapture(e.pointerId); drag={y:e.clientY,s:scrollY}; de.style.scrollBehavior='auto' });
+  th.addEventListener('pointermove',e=>{ if(!drag) return; const H=trk.clientHeight-th.offsetHeight; scrollTo({top:drag.s+(e.clientY-drag.y)/Math.max(1,H)*max()}) });
+  th.addEventListener('pointerup',()=>{ drag=null; de.style.scrollBehavior='' });
+  th.addEventListener('click',e=>e.stopPropagation());
+  $('#rUp').addEventListener('click',()=>scrollBy({top:-innerHeight*.7}));
+  $('#rDown').addEventListener('click',()=>scrollBy({top:innerHeight*.7}));
+  more.addEventListener('click',()=>go('secBay'));
+}
 
 /* fundo: piso de hexágonos em perspectiva (cobre a largura toda e some suave nas bordas) */
 const net=$('#net'), ng=net.getContext('2d'); let NW=0,NH=0,NDPR=1;

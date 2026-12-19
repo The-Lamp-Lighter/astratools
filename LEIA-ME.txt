@@ -1,4 +1,4 @@
-ASTRA TOOLS v1.3.0 — Lamplighter Industries
+ASTRA TOOLS v1.4.0 — Lamplighter Industries
 
 COMO PUBLICAR (GitHub Pages)
 1. Repositório  astra-tools
