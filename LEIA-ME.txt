@@ -1,4 +1,4 @@
-ASTRA TOOLS v1.1.0 — Lamplighter Industries
+ASTRA TOOLS v1.2.0 — Lamplighter Industries
 
 COMO PUBLICAR (GitHub Pages)
 1. Crie um repositório chamado  astra-tools
@@ -7,7 +7,7 @@ COMO PUBLICAR (GitHub Pages)
 4. Em 1–2 minutos: https://the-lamp-lighter.github.io/astra-tools/
 
 FERRAMENTAS
-apps/vault/  Astra Vault (seu arquivo V4, sem nenhuma alteração)
+apps/vault/  Astra Vault (seu V4; só ganhou o botão "Hangar" no topo — o código protegido não foi tocado)
 apps/link/   Astra Link
 apps/drop/   Astra Drop
 
