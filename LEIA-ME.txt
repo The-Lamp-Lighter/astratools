@@ -1,0 +1,18 @@
+ASTRA TOOLS v1.1.0 — Lamplighter Industries
+
+COMO PUBLICAR (GitHub Pages)
+1. Crie um repositório chamado  astra-tools
+2. Envie TODO o conteúdo desta pasta para a raiz do repositório (index.html, apps/, icons/).
+3. Settings → Pages → Source: "Deploy from a branch" → main → / (root) → Save.
+4. Em 1–2 minutos: https://the-lamp-lighter.github.io/astra-tools/
+
+FERRAMENTAS
+apps/vault/  Astra Vault (seu arquivo V4, sem nenhuma alteração)
+apps/link/   Astra Link
+apps/drop/   Astra Drop
+
+ATUALIZAR UMA FERRAMENTA
+Troque só o index.html da pasta dela.
+
+ÍCONES
+icons/ tem o ícone de cada ferramenta em SVG (útil para o OnlineDesktop).
