@@ -29,6 +29,12 @@ button{cursor:pointer;border:0;background:none;padding:0}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes grain{25%{transform:translate(-14px,9px)}50%{transform:translate(11px,-12px)}75%{transform:translate(-7px,-5px)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.hback{display:inline-flex;align-items:center;gap:6px;height:30px;margin:-7px 0;padding:0 12px 0 8px;color:var(--ink);font:600 11px/1 var(--fm);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;background:rgba(236,235,230,.07);border-left:2px solid var(--y);clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%);pointer-events:auto;transition:background .2s,color .2s;white-space:nowrap}
+.hback svg{width:14px;height:14px;transition:transform .25s}
+.hback:hover,.hback:focus-visible{background:var(--y);color:#0a0a0a}
+.hback:hover svg{transform:translateX(-3px)}
+.hback.arm{background:var(--red);color:#0a0a0a;border-left-color:var(--red)}
+@media(max-width:720px){.hback span{display:none}.hback{padding:0 8px}}
 </style>
 </head>
 <body>
@@ -48,7 +54,7 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .frame i:nth-child(2){right:14px;top:14px;border-left:0;border-bottom:0}
 .frame i:nth-child(3){left:14px;bottom:14px;border-right:0;border-top:0}
 .frame i:nth-child(4){right:14px;bottom:14px;border-left:0;border-top:0}
-.topstrip{position:fixed;left:48px;right:48px;top:16px;display:flex;gap:18px;align-items:center;z-index:6;color:var(--dim);white-space:nowrap}
+.topstrip{position:fixed;left:48px;right:48px;top:16px;display:flex;gap:18px;align-items:center;z-index:25;color:var(--dim);white-space:nowrap}
 .topstrip .brand{color:var(--ink);font:700 15px/1 var(--fh);letter-spacing:.22em;display:flex;align-items:center;gap:10px}
 .topstrip .brand b{color:var(--y)}
 .topstrip .mk{width:18px;height:18px}
@@ -82,6 +88,7 @@ button{cursor:pointer;border:0;background:none;padding:0}
 <div class="atmo" aria-hidden="true"><div class="vig"></div><div class="leak"></div><div class="scan"></div><div class="gr"></div></div>
 <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <div class="topstrip m">
+  <a class="hback" id="hBack" href="../../" aria-label="Voltar ao hangar Astra Tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg><span>Hangar</span></a>
   <a class="brand" href="../../" title="Voltar ao hangar Astra Tools" style="text-decoration:none"><svg class="mk" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3 57.1 17.5v29L32 61 6.9 46.5v-29Z" fill="none" stroke="var(--y)" stroke-width="5" stroke-linejoin="round"/><path d="M32 25.5 38.5 32 32 38.5 25.5 32Z" fill="#ffe500"/><path d="M22.5 24.5a10.5 10.5 0 0 0 0 15M41.5 24.5a10.5 10.5 0 0 1 0 15M17 19.5a17.5 17.5 0 0 0 0 25M47 19.5a17.5 17.5 0 0 1 0 25" fill="none" stroke="#ffe500" stroke-width="4.5" stroke-linecap="round"/></svg><span>ASTRA<b>/</b>LINK</span></a>
   <span class="hide-s">CANAL SEGURO · P2P</span>
   <span class="sep"></span>
@@ -133,6 +140,7 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .chips{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;color:var(--dim)}
 .chips span::before{content:'▪ ';color:var(--y)}
 @media(max-width:760px){.auth{grid-template-columns:1fr}.idwrap{max-width:200px}}
+@media(max-height:800px) and (min-width:761px){.screen{padding-top:58px}.gate{gap:14px}.gate h1{font-size:clamp(46px,9vh,84px)}.card{padding:26px 30px 20px}.card p.lead{margin-bottom:12px}.auth{grid-template-columns:190px minmax(0,1fr);gap:26px}.divi{margin:14px 0 10px}}
 </style>
 <section class="screen" id="lobby">
   <div class="gate">
@@ -493,7 +501,7 @@ if(CONFIG.GOOGLE_CLIENT_ID){
   };
   s.onerror=()=>{ $('#gnote').hidden=false };
   document.head.appendChild(s);
-} else { $('#gnote').hidden=false; $('#gwrap').hidden=true }
+} else { $('#gwrap').hidden=true }
 
 const hashCode = cleanCode(location.hash.slice(1));
 if(hashCode.length===6){ $('#codeIn').value = fmtCode(hashCode); lmsg('Convite recebido — confira seu nome e clique em Entrar.'); }
@@ -1133,6 +1141,14 @@ function tick(now){
   const sec = Math.floor((Date.now()-startAt)/1000);
   if(sec!==lastSec){ lastSec=sec; const h=Math.floor(sec/3600), mm=String(Math.floor(sec/60)%60).padStart(2,'0'), ss=String(sec%60).padStart(2,'0'); $('#htime').textContent=(h?h+':':'')+mm+':'+ss }
 }
+
+/* voltar ao hangar (confirma se estiver em chamada) */
+for(const a of document.querySelectorAll('#hBack,.topstrip .brand')) a.addEventListener('click',e=>{
+  if(!(inCall)) return; e.preventDefault(); const b=$('#hBack');
+  if(b.classList.contains('arm')){ location.href=b.href; return }
+  b.classList.add('arm'); b.querySelector('span').textContent='Sair da chamada?'; b.setAttribute('aria-label','Sair da chamada?'); sfx('err'); toast('Sair da chamada?'+' Clique de novo para confirmar.');
+  clearTimeout(b._t); b._t=setTimeout(()=>{ b.classList.remove('arm'); b.querySelector('span').textContent='Hangar'; b.setAttribute('aria-label','Voltar ao hangar Astra Tools') },3500);
+});
 requestAnimationFrame(tick);
 window.__link={members, me, get inCall(){return inCall}};
 }

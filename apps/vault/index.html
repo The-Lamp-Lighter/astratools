@@ -109,7 +109,14 @@ button{cursor:pointer;border:0;background:none;padding:0}
 
 <div id="stage"><canvas id="gl"></canvas><div id="ov"></div></div>
 <div class="frame"><i></i><i></i><i></i><i></i></div>
+<style>.hback{display:inline-flex;align-items:center;gap:6px;height:30px;margin:-7px 0;padding:0 12px 0 8px;color:var(--ink);font:600 11px/1 var(--fm);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;background:rgba(236,235,230,.07);border-left:2px solid var(--y);clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%);pointer-events:auto;transition:background .2s,color .2s;white-space:nowrap}
+.hback svg{width:14px;height:14px;transition:transform .25s}
+.hback:hover,.hback:focus-visible{background:var(--y);color:#0a0a0a}
+.hback:hover svg{transform:translateX(-3px)}
+.hback.arm{background:var(--red);color:#0a0a0a;border-left-color:var(--red)}
+@media(max-width:720px){.hback span{display:none}.hback{padding:0 8px}}</style>
 <div class="topstrip m">
+  <a class="hback" id="hBack" href="../../" aria-label="Voltar ao hangar Astra Tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg><span>Hangar</span></a>
   <span class="brand"><svg class="mk" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3 57.1 17.5v29L32 61 6.9 46.5v-29Z" fill="none" stroke="var(--y)" stroke-width="5" stroke-linejoin="round"/><path d="M32 13c1.6 12.4 6.6 17.4 19 19-12.4 1.6-17.4 6.6-19 19-1.6-12.4-6.6-17.4-19-19 12.4-1.6 17.4-6.6 19-19Z" fill="var(--y)"/></svg><span>ASTRA<b>/</b>VAULT</span></span>
   <span class="hide-s">SISTEMA DE CONTENÇÃO · v1.0</span>
   <span class="sep"></span>
