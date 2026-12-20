@@ -1,4 +1,4 @@
-ASTRA TOOLS v1.5.0 — Lamplighter Industries
+ASTRA TOOLS v1.6.0 — Lamplighter Industries
 
 COMO PUBLICAR (GitHub Pages)
 1. Repositório  astra-tools
@@ -7,10 +7,18 @@ COMO PUBLICAR (GitHub Pages)
 4. https://the-lamp-lighter.github.io/astra-tools/
 
 FERRAMENTAS
-apps/vault/  Astra Vault (seu V4; só ganhou o botão "Hangar" — o código protegido não foi tocado)
-apps/link/   Astra Link
-apps/drop/   Astra Drop
-apps/ray/    Astra Ray — raio-X de arquivos (sem rede: bloqueia qualquer conexão por regra de segurança)
+apps/vault/   Astra Vault (seu V4; só ganhou o botão "Hangar" — o código protegido não foi tocado)
+apps/link/    Astra Link — chamadas
+apps/drop/    Astra Drop — transferência
+apps/ray/     Astra Ray — raio-X de arquivos
+apps/veil/    Astra Veil — esconde texto/arquivos dentro de imagens (NOVO)
+apps/survey/  Astra Survey — mapa topográfico de pastas (NOVO)
+apps/delta/   Astra Delta — compara duas versões (NOVO)
+Ray, Veil, Survey e Delta não usam rede: a regra de segurança da página bloqueia qualquer conexão.
+
+ATENÇÃO NO VEIL
+Mande a imagem com véu COMO ARQUIVO (documento, e-mail, Astra Drop).
+WhatsApp/Instagram recomprimem a foto e apagam o conteúdo escondido.
 
 PERFIL DO OPERADOR
 Clique no cartão "Operador" no hangar. Nome e foto ficam salvos só no navegador e preenchem o Link e o Drop.

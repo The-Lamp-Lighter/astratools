@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src data: blob:; media-src blob:; connect-src 'none'; worker-src blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Astra Veil</title>
+<meta name="claude:search" content="Astra Veil: esconde mensagens e arquivos dentro de uma imagem comum, protegidos por senha, e revela depois. A foto continua igual a olho nu; só quem tem a senha tira o conteúdo. Esteganografia no navegador, tudo local, sem rede, com visual industrial escuro e lilás.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M32%203%2057.1%2017.5v29L32%2061%206.9%2046.5v-29Z%22%20fill%3D%22%230b0c0e%22%20stroke%3D%22%23ffe500%22%20stroke-width%3D%223.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M18%2024c5-4%209%204%2014%200s9-4%2014%200%22%20fill%3D%22none%22%20stroke%3D%22%23ecebe6%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M18%2040c5-4%209%204%2014%200s9-4%2014%200%22%20fill%3D%22none%22%20stroke%3D%22%23ecebe6%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M32%2027.5%2036.5%2032%2032%2036.5%2027.5%2032Z%22%20fill%3D%22%23ffe500%22%2F%3E%3Cpath%20d%3D%22M18%2032h7M39%2032h7%22%20fill%3D%22none%22%20stroke%3D%22%23ffe500%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07080a;--ink:#ecebe6;--dim:#8d8c86;--faint:#55554f;--line:rgba(236,235,230,.12);--line2:rgba(236,235,230,.26);
+--panel:rgba(13,14,17,.8);--y:#ffe500;--cy:#7fe3ff;--red:#ff5a4d;--ok:#5dffb0;
+--ease:cubic-bezier(.16,1,.3,1);--ease2:cubic-bezier(.7,0,.2,1);
+--fh:'Barlow Condensed','Arial Narrow',sans-serif;--fb:'Barlow',system-ui,sans-serif;--fm:'JetBrains Mono',ui-monospace,Consolas,monospace;
+--grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 var(--fb);overflow:hidden;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:2px solid var(--y);outline-offset:3px}
+::selection{background:var(--y);color:#000}
+.m{font-family:var(--fm);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.dim{color:var(--dim)} .y{color:var(--y)}
+[hidden]{display:none!important}
+@keyframes rise{from{opacity:0;transform:translateY(18px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes grain{25%{transform:translate(-14px,9px)}50%{transform:translate(11px,-12px)}75%{transform:translate(-7px,-5px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+</style>
+</head>
+<body>
+<style>
+/* palco 3D de fundo + atmosfera + moldura fixa */
+#net{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+.atmo{position:fixed;inset:0;pointer-events:none;z-index:1}
+.atmo .vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,transparent 30%,rgba(0,0,0,.55) 75%,rgba(0,0,0,.85))}
+.atmo .leak{position:absolute;top:-30vh;right:-16vw;width:54vw;height:72vh;border-radius:50%;background:conic-gradient(from 200deg,#ff2a2a,#ff9a1f,#ffe94a,#47e36b,#2fa8ff,#9b5cff,#ff2a2a);filter:blur(80px);opacity:.1;mix-blend-mode:screen;animation:leak 28s ease-in-out infinite alternate}
+@keyframes leak{to{transform:translate(-6vw,8vh) rotate(25deg);opacity:.17}}
+.atmo .gr{position:absolute;inset:-60px;background:var(--grain);opacity:.07;animation:grain .7s steps(4) infinite}
+.atmo .scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.016) 0 1px,transparent 1px 3px)}
+.frame{position:fixed;inset:0;pointer-events:none;z-index:5}
+.frame i{position:absolute;width:22px;height:22px;border:1.5px solid rgba(236,235,230,.35)}
+.frame i:nth-child(1){left:14px;top:14px;border-right:0;border-bottom:0}
+.frame i:nth-child(2){right:14px;top:14px;border-left:0;border-bottom:0}
+.frame i:nth-child(3){left:14px;bottom:14px;border-right:0;border-top:0}
+.frame i:nth-child(4){right:14px;bottom:14px;border-left:0;border-top:0}
+.topstrip{position:fixed;left:48px;right:48px;top:16px;display:flex;gap:18px;align-items:center;z-index:25;color:var(--dim);white-space:nowrap}
+.topstrip .brand{color:var(--ink);font:700 15px/1 var(--fh);letter-spacing:.22em;display:flex;align-items:center;gap:10px}
+.topstrip .brand b{color:var(--y)}
+.topstrip .mk{width:18px;height:18px}
+.topstrip .sep{flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent 70%)}
+.topstrip .net{display:flex;gap:7px;align-items:center}
+.topstrip .net::before{content:'';width:6px;height:6px;background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.topstrip .net.idle::before{background:var(--dim);box-shadow:none}
+.snd{width:32px;height:32px;display:grid;place-items:center;color:var(--dim);margin:-8px 0;transition:color .2s}
+.snd:hover{color:var(--ink)} .snd svg{width:18px;height:18px}
+.snd .x{display:none} .snd.off .x{display:block} .snd.off .w1,.snd.off .w2{display:none}
+@media(max-width:720px){.topstrip{left:24px;right:24px}.topstrip .hide-s,#clock{display:none}}
+
+/* botões com canto cortado e brilho passando */
+.btn{--c:var(--ink);position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 20px;font:700 15px/1 var(--fh);letter-spacing:.14em;text-transform:uppercase;color:var(--c);background:rgba(236,235,230,.04);clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));transition:background .25s,color .25s,transform .15s;overflow:hidden}
+.btn::after{content:'';position:absolute;inset:0;border:1px solid var(--line2);clip-path:inherit;pointer-events:none}
+.btn::before{content:'';position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);transform:skewX(-20deg);transition:left .6s var(--ease)}
+.btn:hover::before{left:130%}
+.btn:hover{background:rgba(236,235,230,.1)}
+.btn:active{transform:translateY(1px)}
+.btn.pri{background:var(--y);color:#0a0a0a}
+.btn.pri::after{border-color:transparent}
+.btn.pri:hover{background:#fff176}
+.btn[disabled]{opacity:.35;pointer-events:none}
+.btn svg{width:18px;height:18px;flex:none}
+.inp{width:100%;height:52px;padding:0 16px;background:rgba(0,0,0,.45);border:1px solid var(--line2);font:500 17px var(--fb);outline:none;transition:border-color .2s,background .2s;clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%)}
+.inp:focus{border-color:var(--y);background:rgba(0,0,0,.6)}
+.hazard{height:6px;background:repeating-linear-gradient(-45deg,var(--y) 0 6px,transparent 6px 12px);opacity:.85}
+.stg{animation:rise .7s var(--ease) both}
+
+/* ===== peças visuais comuns das ferramentas novas ===== */
+.hback{display:inline-flex;align-items:center;gap:6px;height:30px;margin:-7px 0;padding:0 12px 0 8px;color:var(--ink);font:600 11px/1 var(--fm);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;background:rgba(236,235,230,.07);border-left:2px solid var(--y);clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%);transition:background .2s,color .2s;white-space:nowrap}
+.hback svg{width:14px;height:14px;transition:transform .25s}
+.hback:hover,.hback:focus-visible{background:var(--y);color:#0a0a0a}
+.hback:hover svg{transform:translateX(-3px)}
+@media(max-width:720px){.hback span{display:none}.hback{padding:0 8px}}
+.topstrip .net::before{background:var(--ac);box-shadow:0 0 8px var(--ac)}
+.screen{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:72px 24px 48px;overflow:auto;scrollbar-width:none}
+.screen::-webkit-scrollbar{display:none}
+.gate{display:grid;justify-items:center;gap:20px;width:min(980px,100%);text-align:center}
+.gate h1{font:700 clamp(54px,10vw,112px)/.86 var(--fh);letter-spacing:.08em;margin:0;text-transform:uppercase}
+.gate h1 .y{color:var(--y)}
+.gate .sub{color:#c9c8c2;max-width:60ch;margin:-4px 0 6px}
+.dz{position:relative;width:100%;min-height:260px;display:grid;place-items:center;cursor:pointer;outline:none;transition:transform .35s var(--ease)}
+.dz svg.fr{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.dz svg.fr .a{stroke:var(--line2);fill:rgba(7,8,10,.62)}
+.dz svg.fr .b{stroke:var(--ac);stroke-dasharray:30 470;animation:run 3.4s linear infinite;fill:none;stroke-width:1.5}
+@keyframes run{to{stroke-dashoffset:-500}}
+.dz .in{position:relative;display:grid;justify-items:center;gap:10px;padding:24px}
+.dz .ico{width:76px;height:76px}
+.dz .big{font:700 clamp(24px,2.8vw,32px)/1 var(--fh);letter-spacing:.1em;text-transform:uppercase}
+.dz:hover,.dz.over,.dz:focus-visible{transform:scale(1.015)}
+.dz.over svg.fr .a,.dz:focus-visible svg.fr .a{stroke:var(--ac)}
+.chips{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;color:var(--dim)}
+.chips span::before{content:'▪ ';color:var(--ac)}
+.panel{position:relative;background:rgba(13,14,17,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:18px 18px 16px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%)}
+.panel::after{content:'';position:absolute;inset:0;border:1px solid var(--line);clip-path:inherit;pointer-events:none}
+.panel h4{margin:0 0 12px;display:flex;justify-content:space-between;gap:8px;font:600 11px var(--fm);letter-spacing:.1em;color:var(--dim);text-transform:uppercase}
+.panel h4 b{color:var(--ac);font-weight:600}
+.seg{display:flex;border:1px solid var(--line2)}
+.seg button{flex:1;min-height:40px;padding:0 12px;font:700 14px/1 var(--fh);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);transition:background .2s,color .2s}
+.seg button.on{background:var(--ac);color:#0a0a0a}
+.lbl{display:block;color:var(--dim);font:600 11px var(--fm);letter-spacing:.08em;text-transform:uppercase;margin:14px 0 6px}
+textarea.inp{height:auto;min-height:110px;padding:12px 14px;resize:vertical;font:500 15px/1.5 var(--fb)}
+.meter{height:6px;background:rgba(236,235,230,.08);position:relative;overflow:hidden;margin-top:8px}
+.meter i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--ac);transition:width .3s var(--ease)}
+.meter.bad i{background:var(--red)}
+.note{font-size:13px;color:#c9c8c2;border-left:2px solid var(--y);padding:6px 10px;background:rgba(255,229,0,.05);margin-top:12px}
+.note.ac{border-left-color:var(--ac);background:rgba(255,255,255,.03)}
+.okbox{border-left:3px solid var(--ok);background:rgba(93,255,176,.06);padding:12px 14px;margin-top:12px}
+.okbox b{display:block;font:700 20px/1.1 var(--fh);letter-spacing:.05em;text-transform:uppercase;color:var(--ok)}
+.badbox{border-left:3px solid var(--red);background:rgba(255,90,77,.07);padding:12px 14px;margin-top:12px}
+.badbox b{display:block;font:700 20px/1.1 var(--fh);letter-spacing:.05em;text-transform:uppercase;color:var(--red)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sbtn{min-height:38px;padding:0 14px;font-size:13px}
+.dropov{position:fixed;inset:24px;z-index:40;border:2px solid var(--ac);background:rgba(255,255,255,.03);display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .2s}
+.dropov.on{opacity:1}
+.dropov b{font:700 clamp(28px,5vw,52px)/1 var(--fh);letter-spacing:.14em;color:var(--ac);text-transform:uppercase}
+#toast{position:fixed;right:48px;bottom:48px;z-index:60;display:flex;flex-direction:column;gap:8px;align-items:flex-end;pointer-events:none}
+#toast div{font:600 12px var(--fm);letter-spacing:.05em;text-transform:uppercase;background:rgba(13,14,17,.94);padding:10px 16px 10px 14px;border-left:3px solid var(--ac);animation:rise .4s var(--ease) both;max-width:420px}
+.scrollx{scrollbar-width:thin;scrollbar-color:var(--faint) transparent}
+@media(max-height:780px) and (min-width:761px){.screen{padding-top:58px}.gate{gap:12px}.gate h1{font-size:clamp(46px,9vh,84px)}.dz{min-height:210px}}
+
+</style>
+<canvas id="net" aria-hidden="true"></canvas>
+<div class="atmo" aria-hidden="true"><div class="vig"></div><div class="leak"></div><div class="scan"></div><div class="gr"></div></div>
+<div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<style>
+:root{--ac:#c9a7ff}
+#stage{position:fixed;left:40px;top:64px;bottom:40px;right:460px;z-index:8;display:flex;flex-direction:column;gap:10px}
+#stage .hd{display:flex;justify-content:space-between;align-items:center;color:var(--dim);gap:10px}
+.vtabs{display:flex;gap:6px}
+.vtabs button{min-height:30px;padding:0 10px;font:600 11px var(--fm);letter-spacing:.08em;color:var(--dim);border:1px solid var(--line2)}
+.vtabs button.on{color:#0a0a0a;background:var(--ac);border-color:var(--ac)}
+.frame2{position:relative;flex:1;min-height:0;display:grid;place-items:center;background:#06060a;overflow:hidden;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px))}
+.frame2::after{content:'';position:absolute;inset:0;border:1px solid rgba(201,167,255,.3);clip-path:inherit;pointer-events:none}
+.frame2 canvas{max-width:100%;max-height:100%;display:block;image-rendering:auto}
+#cv{position:relative}
+#lsb{position:absolute;image-rendering:pixelated;opacity:0;transition:opacity .4s}
+.frame2.showlsb #lsb{opacity:1}
+.curtain{position:absolute;inset:0;pointer-events:none;opacity:0;background:repeating-linear-gradient(100deg,rgba(201,167,255,0) 0 40px,rgba(201,167,255,.18) 60px,rgba(201,167,255,0) 90px);background-size:300% 100%}
+.frame2.weave .curtain{opacity:1;animation:weave 1.4s var(--ease2) infinite}
+@keyframes weave{from{background-position:100% 0}to{background-position:0 0}}
+.frame2 .cap{position:absolute;left:14px;bottom:12px;font:600 10px var(--fm);letter-spacing:.08em;color:var(--ac);background:rgba(6,6,10,.85);padding:3px 8px}
+.frame2 .empty{color:var(--dim);font:600 12px var(--fm);letter-spacing:.08em;text-align:center;padding:20px}
+#side{position:fixed;right:40px;top:64px;bottom:40px;width:400px;z-index:8;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding-right:4px}
+#side h2{font:700 40px/1 var(--fh);letter-spacing:.06em;text-transform:uppercase;margin:0}
+.flist{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.fi{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 10px;background:rgba(0,0,0,.3);border:1px solid var(--line);font:500 12px var(--fm)}
+.fi span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fi button{color:var(--dim);min-width:28px;min-height:28px}
+.fi button:hover{color:var(--red)}
+.pwrow{position:relative}
+.pwrow button{position:absolute;right:8px;top:8px;height:36px;padding:0 10px;font:600 10px var(--fm);color:var(--dim)}
+.msgout{white-space:pre-wrap;word-break:break-word;background:rgba(0,0,0,.35);border:1px solid var(--line);padding:12px 14px;font-size:15px;max-height:260px;overflow:auto}
+@media(max-width:980px){#stage{right:40px;bottom:auto;height:46vh}#side{position:static;width:auto;margin:calc(46vh + 80px) 16px 30px;overflow:visible}#lab{position:static!important}}
+@media(max-width:760px){html,body{height:auto;overflow:auto}#stage{left:12px;right:12px;top:58px;height:42vh}}
+</style>
+<div class="topstrip m">
+  <a class="hback" id="hBack" href="../../" aria-label="Voltar ao hangar Astra Tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg><span>Hangar</span></a>
+  <a class="brand" href="../../" style="text-decoration:none"><svg class="mk" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3 57.1 17.5v29L32 61 6.9 46.5v-29Z" fill="none" stroke="var(--y)" stroke-width="5" stroke-linejoin="round"/><path d="M18 24c5-4 9 4 14 0s9-4 14 0" fill="none" stroke="#ecebe6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 40c5-4 9 4 14 0s9-4 14 0" fill="none" stroke="#ecebe6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 27.5 36.5 32 32 36.5 27.5 32Z" fill="#ffe500"/><path d="M18 32h7M39 32h7" fill="none" stroke="#ffe500" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>ASTRA<b>/</b>VEIL</span></a>
+  <span class="hide-s">ESCONDERIJO EM IMAGENS · 100% LOCAL</span>
+  <span class="sep"></span>
+  <span class="net hide-s">REDE · BLOQUEADA</span>
+  <button class="snd" id="bSnd" type="button" aria-label="Ligar ou desligar sons da interface"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w1" d="M16.5 8.5a5 5 0 0 1 0 7"/><path class="w2" d="M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M16 9l6 6m0-6-6 6"/></svg></button>
+  <span id="clock">--:--:--</span>
+</div>
+
+<section class="screen" id="gate">
+  <div class="gate">
+    <div class="m dim stg">ESCONDERIJO EM IMAGENS · LAMPLIGHTER INDUSTRIES</div>
+    <h1 class="stg" style="animation-delay:.06s"><span id="h1a">Astra</span> <span class="y" id="h1b">Veil</span></h1>
+    <p class="sub stg" style="animation-delay:.1s">Esconda uma mensagem ou um arquivo dentro de uma imagem comum. A foto continua igual a olho nu; só quem tem a senha tira o conteúdo de volta.</p>
+    <div class="stg" style="animation-delay:.16s;display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%" id="gpicks">
+      <div class="dz pick" id="dzHide" tabindex="0" role="button" aria-label="Escolher imagem para esconder algo dentro">
+        <svg class="fr" viewBox="0 0 500 260" preserveAspectRatio="none"><path class="a" d="M16 1H484L499 16V244L484 259H16L1 244V16Z"/><path class="b" d="M16 1H484L499 16V244L484 259H16L1 244V16Z" pathLength="500"/></svg>
+        <div class="in"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3 57.1 17.5v29L32 61 6.9 46.5v-29Z" fill="none" stroke="var(--y)" stroke-width="5" stroke-linejoin="round"/><path d="M18 24c5-4 9 4 14 0s9-4 14 0" fill="none" stroke="#ecebe6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 40c5-4 9 4 14 0s9-4 14 0" fill="none" stroke="#ecebe6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 27.5 36.5 32 32 36.5 27.5 32Z" fill="#ffe500"/><path d="M18 32h7M39 32h7" fill="none" stroke="#ffe500" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="big">Esconder</div><div class="m dim">solte a imagem de capa</div></div>
+      </div>
+      <div class="dz pick" id="dzShow" tabindex="0" role="button" aria-label="Escolher imagem com véu para revelar">
+        <svg class="fr" viewBox="0 0 500 260" preserveAspectRatio="none"><path class="a" d="M16 1H484L499 16V244L484 259H16L1 244V16Z"/><path class="b" d="M16 1H484L499 16V244L484 259H16L1 244V16Z" pathLength="500" style="animation-delay:-1.7s"/></svg>
+        <div class="in"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3 57.1 17.5v29L32 61 6.9 46.5v-29Z" fill="none" stroke="var(--ac)" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="32" r="6" fill="none" stroke="var(--ac)" stroke-width="3"/><path d="M16 32c5-8 11-11 16-11s11 3 16 11c-5 8-11 11-16 11s-11-3-16-11Z" fill="none" stroke="#ecebe6" stroke-width="2.6"/></svg><div class="big">Revelar</div><div class="m dim">solte a imagem com véu</div></div>
+      </div>
+    </div>
+    <div class="chips m stg" style="animation-delay:.22s"><span>texto e arquivos</span><span>senha AES-256</span><span>invisível a olho nu</span><span>sem rede</span></div>
+  </div>
+</section>
+<input type="file" id="imgIn" accept="image/*" hidden>
+<input type="file" id="payIn" multiple hidden>
+
+<main id="lab" hidden>
+  <section id="stage">
+    <div class="hd m"><span id="imgInfo">IMAGEM</span><div class="vtabs"><button type="button" class="on" id="vImg">IMAGEM</button><button type="button" id="vLsb">VÉU (BITS)</button></div></div>
+    <div class="frame2" id="frame"><div class="empty" id="empty">SEM IMAGEM</div><canvas id="cv" hidden></canvas><canvas id="lsb"></canvas><span class="curtain"></span><span class="cap" id="cap" hidden></span></div>
+  </section>
+  <aside id="side">
+    <div class="seg" role="tablist"><button type="button" id="mHide" class="on">Esconder</button><button type="button" id="mShow">Revelar</button></div>
+    <div class="row" style="justify-content:space-between"><h2 id="mTitle">Esconder</h2><button class="btn sbtn" id="otherImg" type="button">Trocar imagem</button></div>
+
+    <div id="hidePane" class="panel">
+      <h4><span>Carga</span><b id="capTxt">—</b></h4>
+      <label class="lbl" for="msg">Mensagem</label>
+      <textarea class="inp" id="msg" placeholder="Escreva o que vai ficar escondido…"></textarea>
+      <div class="row" style="margin-top:10px"><button class="btn sbtn" id="addPay" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Anexar arquivo</button><span class="m dim" id="payInfo"></span></div>
+      <div class="flist" id="flist"></div>
+      <div class="meter" id="meter"><i></i></div>
+      <label class="lbl" for="pw">Senha</label>
+      <div class="pwrow"><input class="inp" id="pw" type="password" autocomplete="new-password" placeholder="Opcional, mas recomendado"><button type="button" data-eye="pw">VER</button></div>
+      <div class="row" style="margin-top:14px"><button class="btn pri" id="doHide" type="button">Tecer o véu</button></div>
+      <div id="hideOut"></div>
+    </div>
+
+    <div id="showPane" class="panel" hidden>
+      <h4><span>Revelar</span><b>LEITURA</b></h4>
+      <label class="lbl" for="pw2">Senha usada ao esconder</label>
+      <div class="pwrow"><input class="inp" id="pw2" type="password" autocomplete="off" placeholder="Deixe vazio se não teve senha"><button type="button" data-eye="pw2">VER</button></div>
+      <div class="row" style="margin-top:14px"><button class="btn pri" id="doShow" type="button">Levantar o véu</button></div>
+      <div id="showOut"></div>
+    </div>
+    <div class="note">Mande a imagem com véu <b>como arquivo</b> (documento, e-mail, Astra Drop). WhatsApp, Instagram e afins recomprimem fotos e apagam o conteúdo escondido.</div>
+  </aside>
+</main>
+<div class="dropov" id="dropov"><b id="dropTxt">Solte a imagem</b></div>
+<div id="toast" aria-live="polite"></div>
+
+<script>
+{
+/* ===== kit comum das ferramentas Astra ===== */
+const $=s=>document.querySelector(s);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function recall(k){ try{ return JSON.parse(localStorage.getItem(k)) }catch(e){ return null } }
+function store(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)) }catch(e){} }
+const GLY='ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#/\\<>';
+function scramble(el,txt,dur=600){ if(!el) return; txt=String(txt); if(RM){ el.textContent=txt; return } const t0=performance.now(); el._s=(el._s||0)+1; const id=el._s; const step=now=>{ if(el._s!==id) return; const p=Math.min(1,(now-t0)/dur), n=Math.floor(p*txt.length); let o=txt.slice(0,n); for(let i=n;i<txt.length;i++) o+=txt[i]===' '?' ':GLY[(Math.random()*GLY.length)|0]; el.textContent=o; if(p<1) requestAnimationFrame(step) }; requestAnimationFrame(step) }
+let sfxOn=recall('astra.sfx'); if(sfxOn===null) sfxOn=true; let sctx=null;
+function sfx(kind){ if(!sfxOn) return; try{ sctx=sctx||new (window.AudioContext||window.webkitAudioContext)(); const seq={tick:[[1900,.018,.025]],click:[[880,.04,.05],[1320,.03,.04]],scan:[[440,.05,.03],[660,.05,.03],[880,.05,.03],[1100,.05,.03]],done:[[1047,.05,.05],[1568,.12,.05]],warn:[[740,.08,.06],[520,.14,.06]],grant:[[523,.08,.07],[784,.08,.07],[1047,.18,.07]],err:[[220,.12,.08],[180,.16,.08]]}[kind]||[]; let t=sctx.currentTime; for(const [f,d,v] of seq){ const o=sctx.createOscillator(), g=sctx.createGain(); o.type='square'; o.frequency.value=f; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v*.5,t+.005); g.gain.exponentialRampToValueAtTime(.0001,t+d); o.connect(g).connect(sctx.destination); o.start(t); o.stop(t+d+.02); t+=d*.9 } }catch(e){} }
+{ const paintSnd=()=>$('#bSnd').classList.toggle('off',!sfxOn); paintSnd(); $('#bSnd').addEventListener('click',()=>{ sfxOn=!sfxOn; store('astra.sfx',sfxOn); paintSnd(); sfx('click') }) }
+document.addEventListener('pointerenter',e=>{ const b=e.target; if(b.matches && b.matches('.btn,.dz,.pick')) sfx('tick') },true);
+setInterval(()=>{ const d=new Date(); $('#clock').textContent=[d.getHours(),d.getMinutes(),d.getSeconds()].map(n=>String(n).padStart(2,'0')).join(':') },1000);
+function toast(t){ const d=document.createElement('div'); d.textContent=t; $('#toast').appendChild(d); setTimeout(()=>d.remove(),3800) }
+function fmtB(n){ n=Math.round(n); if(n<1024) return n+' B'; const u=['KB','MB','GB','TB']; let i=-1; do{ n/=1024; i++ }while(n>=1024&&i<3); return (n>=100?n.toFixed(0):n>=10?n.toFixed(1):n.toFixed(2))+' '+u[i] }
+function el(tag,cls,txt){ const e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e }
+function extOf(n){ const m=/\.([a-z0-9]{1,8})$/i.exec(n||''); return m?m[1].toLowerCase():'' }
+function hex(buf){ return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('') }
+function download(blob,name){ const u=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),60000) }
+function dropFiles(onFiles, over){ let n=0; const has=e=>[...(e.dataTransfer?.types||[])].includes('Files');
+  addEventListener('dragenter',e=>{ if(!has(e)) return; e.preventDefault(); n++; over(true) });
+  addEventListener('dragleave',()=>{ n=Math.max(0,n-1); if(!n) over(false) });
+  addEventListener('dragover',e=>{ if(has(e)) e.preventDefault() });
+  addEventListener('drop',e=>{ n=0; over(false); if(!has(e)) return; e.preventDefault(); onFiles(e) }) }
+
+scramble($('#h1a'),'Astra',800); scramble($('#h1b'),'Veil',900);
+const MAGIC=[0x41,0x56,0x4C,0x31]; // "AVL1"
+let mode='hide', img=null, pays=[], lastOut=null;
+const cv=$('#cv'), cg=cv.getContext('2d',{willReadFrequently:true});
+
+/* ---------- imagem ---------- */
+async function loadImage(file){
+  let bmp;
+  try{ bmp=await createImageBitmap(file,{colorSpaceConversion:'none',premultiplyAlpha:'none'}) }catch(e){ toast('Não consegui abrir essa imagem'); sfx('err'); return false }
+  img={file, name:file.name, w:bmp.width, h:bmp.height};
+  cv.width=bmp.width; cv.height=bmp.height; cg.clearRect(0,0,cv.width,cv.height); cg.drawImage(bmp,0,0);
+  img.data=cg.getImageData(0,0,cv.width,cv.height);
+  $('#cv').hidden=false; $('#empty').hidden=true;
+  $('#imgInfo').textContent=file.name.toUpperCase().slice(0,40)+' · '+img.w+' × '+img.h+' · '+fmtB(file.size);
+  fitCanvas(); paintLsb(); updCap(); clearOuts(); return true;
+}
+function fitCanvas(){ if(!img) return; const f=$('#frame'), r=Math.min((f.clientWidth-24)/img.w,(f.clientHeight-24)/img.h,1); const w=Math.round(img.w*r), h=Math.round(img.h*r); for(const c of [cv,$('#lsb')]){ c.style.width=w+'px'; c.style.height=h+'px' } }
+addEventListener('resize',fitCanvas);
+function paintLsb(){ if(!img) return; const l=$('#lsb'), d=img.data.data, od=img.orig&&img.orig.data; l.width=img.w; l.height=img.h; const g=l.getContext('2d'), o=g.createImageData(img.w,img.h), q=o.data;
+  for(let i=0;i<d.length;i+=4){ if(od && ((d[i]^od[i])|(d[i+1]^od[i+1])|(d[i+2]^od[i+2]))&1){ q[i]=255;q[i+1]=229;q[i+2]=0;q[i+3]=255; continue } const b=(d[i]&1)+(d[i+1]&1)+(d[i+2]&1); const v=b*(od?40:85); q[i]=v*.79; q[i+1]=v*.65; q[i+2]=v; q[i+3]=255 } g.putImageData(o,0,0) }
+function capacity(){ return img ? Math.floor(img.w*img.h*3/8) - 64 : 0 }
+$('#vImg').addEventListener('click',()=>{ $('#frame').classList.remove('showlsb'); $('#vImg').classList.add('on'); $('#vLsb').classList.remove('on'); $('#cap').hidden=true });
+$('#vLsb').addEventListener('click',()=>{ $('#frame').classList.add('showlsb'); $('#vLsb').classList.add('on'); $('#vImg').classList.remove('on'); const c=$('#cap'); c.hidden=false; c.textContent= img&&img.orig ? 'EM AMARELO: OS PIXELS QUE MUDARAM PARA GUARDAR O CONTEÚDO' : 'O ÚLTIMO BIT DE CADA COR, AMPLIADO'; sfx('click') });
+
+/* ---------- carga ---------- */
+async function payloadSize(){ let n=new TextEncoder().encode($('#msg').value).length+64; for(const f of pays) n+=f.size+f.name.length+40; return n }
+async function updCap(){ const cap=capacity(), need=await payloadSize(); const est=Math.round(need*.85); $('#capTxt').textContent= img? 'USO ESTIMADO '+fmtB(est)+' DE '+fmtB(cap) : '—'; const m=$('#meter'); m.querySelector('i').style.width=(img?Math.min(100,est/cap*100):0)+'%'; m.classList.toggle('bad', img && est>cap) }
+$('#msg').addEventListener('input',updCap);
+$('#addPay').addEventListener('click',()=>{ $('#payIn').value=''; $('#payIn').click() });
+$('#payIn').addEventListener('change',e=>{ for(const f of e.target.files) pays.push(f); paintPays(); updCap() });
+function paintPays(){ const L=$('#flist'); L.innerHTML=''; pays.forEach((f,i)=>{ const r=el('div','fi'); r.append(el('span',null,f.name), el('span','dim',fmtB(f.size))); const x=el('button',null,'✕'); x.type='button'; x.setAttribute('aria-label','Tirar '+f.name); x.addEventListener('click',()=>{ pays.splice(i,1); paintPays(); updCap() }); r.append(x); L.append(r) }); $('#payInfo').textContent=pays.length? pays.length+' anexo(s)':'' }
+for(const b of document.querySelectorAll('[data-eye]')) b.addEventListener('click',()=>{ const i=$('#'+b.dataset.eye); i.type=i.type==='password'?'text':'password'; b.textContent=i.type==='password'?'VER':'OCULTAR' });
+
+/* ---------- empacotar / criptografar ---------- */
+async function deflate(u8){ if(!window.CompressionStream) return null; const s=new Blob([u8]).stream().pipeThrough(new CompressionStream('deflate-raw')); return new Uint8Array(await new Response(s).arrayBuffer()) }
+async function inflate(u8){ const s=new Blob([u8]).stream().pipeThrough(new DecompressionStream('deflate-raw')); return new Uint8Array(await new Response(s).arrayBuffer()) }
+async function keyFrom(pw,salt){ const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']); return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:250000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt']) }
+function u32b(n){ return [n>>>24&255,n>>>16&255,n>>>8&255,n&255] }
+async function pack(){
+  const meta={v:1,text:$('#msg').value,files:pays.map(f=>({name:f.name,type:f.type,size:f.size}))};
+  const mj=new TextEncoder().encode(JSON.stringify(meta)); const parts=[new Uint8Array(u32b(mj.length)),mj];
+  for(const f of pays) parts.push(new Uint8Array(await f.arrayBuffer()));
+  let plain=new Uint8Array(await new Blob(parts).arrayBuffer());
+  let flags=0; const z=await deflate(plain); if(z && z.length<plain.length){ plain=z; flags|=2 }
+  const pw=$('#pw').value; let body=plain, extra=[];
+  if(pw){ flags|=1; const salt=crypto.getRandomValues(new Uint8Array(16)), iv=crypto.getRandomValues(new Uint8Array(12)); const key=await keyFrom(pw,salt); body=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,plain)); extra=[...salt,...iv] }
+  return concat(new Uint8Array([...MAGIC,flags,...extra,...u32b(body.length)]),body);
+}
+function concat(a,b){ const o=new Uint8Array(a.length+b.length); o.set(a,0); o.set(b,a.length); return o }
+
+/* ---------- espalhar os bits pela imagem (ordem embaralhada pela senha) ---------- */
+function gcd(a,b){ while(b){ [a,b]=[b,a%b] } return a }
+async function fastWalker(pw,N){ const h=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('astra-veil|'+pw))); let A=((h[0]<<16|h[1]<<8|h[2])>>>0)%N; let B=((h[4]<<24|h[5]<<16|h[6]<<8|h[7])>>>0)%N; if(A<2) A=2; while(gcd(A,N)!==1) A++; // A < 2^24 e N < 2^29: produto cabe em 2^53
+  return k=>{ const s=(A*k+B)%N; return ((s/3)|0)*4+(s%3) } }
+async function embed(bytes,pw){
+  const d=new Uint8ClampedArray(img.data.data); for(let i=3;i<d.length;i+=4) d[i]=255;
+  const N=img.w*img.h*3; if(bytes.length*8>N) throw new Error('cheio');
+  const at=await fastWalker(pw,N);
+  for(let i=0,k=0;i<bytes.length;i++){ const v=bytes[i]; for(let b=7;b>=0;b--,k++){ const p=at(k); d[p]=(d[p]&254)|((v>>b)&1) } }
+  return new ImageData(d,img.w,img.h);
+}
+async function extract(data,w,h,pw){
+  const d=data.data, N=w*h*3, at=await fastWalker(pw,N); let k=0;
+  const read=n=>{ const o=new Uint8Array(n); for(let i=0;i<n;i++){ let v=0; for(let b=0;b<8;b++,k++){ v=(v<<1)|(d[at(k)]&1) } o[i]=v } return o };
+  if(N<64*8) return null;
+  const mg=read(4); if(MAGIC.some((m,i)=>mg[i]!==m)) return null;
+  const flags=read(1)[0]; let salt,iv; if(flags&1){ salt=read(16); iv=read(12) }
+  const L=read(4); const len=(L[0]<<24|L[1]<<16|L[2]<<8|L[3])>>>0; if(len*8>N-k) return null;
+  return {flags,salt,iv,body:read(len)};
+}
+async function unpack(x,pw){
+  let plain=x.body;
+  if(x.flags&1){ if(!pw) throw new Error('senha'); const key=await keyFrom(pw,x.salt); try{ plain=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:x.iv},key,plain)) }catch(e){ throw new Error('senha') } }
+  if(x.flags&2) plain=await inflate(plain);
+  const ml=(plain[0]<<24|plain[1]<<16|plain[2]<<8|plain[3])>>>0; const meta=JSON.parse(new TextDecoder().decode(plain.subarray(4,4+ml)));
+  let o=4+ml; const files=[]; for(const f of meta.files||[]){ files.push({name:f.name,type:f.type,data:plain.slice(o,o+f.size)}); o+=f.size }
+  return {text:meta.text||'',files};
+}
+
+/* ---------- ações ---------- */
+function clearOuts(){ $('#hideOut').innerHTML=''; $('#showOut').innerHTML='' }
+function weave(on){ $('#frame').classList.toggle('weave',on) }
+$('#doHide').addEventListener('click',async()=>{
+  if(!img){ toast('Escolha uma imagem primeiro'); return }
+  if(!$('#msg').value.trim() && !pays.length){ toast('Escreva uma mensagem ou anexe um arquivo'); sfx('err'); return }
+  const out=$('#hideOut'); out.innerHTML=''; weave(true); sfx('scan'); $('#doHide').disabled=true;
+  try{
+    const bytes=await pack(); if(bytes.length*8>img.w*img.h*3){ throw new Error('cheio') }
+    const pw=$('#pw').value; const id=await embed(bytes,pw);
+    const c=document.createElement('canvas'); c.width=img.w; c.height=img.h; c.getContext('2d').putImageData(id,0,0);
+    const blob=await new Promise(r=>c.toBlob(r,'image/png'));
+    // autoteste: relê o PNG gerado e confere se o conteúdo volta idêntico
+    const bmp=await createImageBitmap(blob,{colorSpaceConversion:'none',premultiplyAlpha:'none'}); const t=document.createElement('canvas'); t.width=img.w; t.height=img.h; const tg=t.getContext('2d',{willReadFrequently:true}); tg.drawImage(bmp,0,0);
+    const back=await extract(tg.getImageData(0,0,img.w,img.h),img.w,img.h,pw); if(!back) throw new Error('verificação');
+    const chk=await unpack(back,pw); if(chk.text!==$('#msg').value || chk.files.length!==pays.length) throw new Error('verificação');
+    img.orig=img.data; img.data=id; cg.putImageData(id,0,0); paintLsb(); $('#cap').textContent='EM AMARELO: OS PIXELS QUE MUDARAM PARA GUARDAR O CONTEÚDO';
+    const name=(img.name.replace(/\.[^.]+$/,'')||'imagem')+'-veil.png'; lastOut={blob,name};
+    await sleep(RM?0:700); weave(false);
+    const ok=el('div','okbox'); ok.append(el('b',null,'Véu tecido e verificado'), el('span',null,fmtB(bytes.length)+' escondidos em '+img.w+'×'+img.h+' px. '+(pw?'Protegido por senha (AES-256).':'Sem senha: qualquer pessoa com o Astra Veil consegue revelar.')));
+    const dl=el('button','btn pri sbtn','Baixar imagem com véu'); dl.type='button'; dl.style.marginTop='10px'; dl.addEventListener('click',()=>{ download(blob,name); sfx('click') }); ok.append(el('br'),dl);
+    const vb=el('button','btn sbtn','Ver o véu'); vb.type='button'; vb.style.margin='10px 0 0 8px'; vb.addEventListener('click',()=>$('#vLsb').click()); ok.append(vb);
+    out.append(ok); sfx('grant');
+  }catch(e){ weave(false); const b=el('div','badbox'); b.append(el('b',null,e.message==='cheio'?'Não cabe nessa imagem':'Algo deu errado'), el('span',null,e.message==='cheio'?'Use uma imagem maior ou uma carga menor.':'O véu não passou na verificação. Tente de novo.')); out.append(b); sfx('err'); console.warn(e) }
+  $('#doHide').disabled=false;
+});
+$('#doShow').addEventListener('click',async()=>{
+  if(!img){ toast('Escolha uma imagem primeiro'); return }
+  const out=$('#showOut'); out.innerHTML=''; weave(true); sfx('scan');
+  await sleep(RM?0:500);
+  try{
+    const pw=$('#pw2').value; const x=await extract(img.data,img.w,img.h,pw);
+    if(!x) throw new Error('nada');
+    const r=await unpack(x,pw); weave(false); sfx('grant');
+    const ok=el('div','okbox'); ok.append(el('b',null,'Véu levantado')); out.append(ok);
+    if(r.text){ out.append(el('label','lbl','Mensagem')); const m=el('div','msgout',r.text); out.append(m); const c=el('button','btn sbtn','Copiar mensagem'); c.type='button'; c.style.marginTop='8px'; c.addEventListener('click',async()=>{ try{ await navigator.clipboard.writeText(r.text); toast('Mensagem copiada') }catch(e){} }); out.append(c) }
+    if(r.files.length){ out.append(el('label','lbl','Arquivos escondidos')); const L=el('div','flist'); for(const f of r.files){ const row=el('div','fi'); row.append(el('span',null,f.name), el('span','dim',fmtB(f.data.length))); const d=el('button',null,'↓'); d.type='button'; d.setAttribute('aria-label','Baixar '+f.name); d.style.color='var(--ac)'; d.addEventListener('click',()=>download(new Blob([f.data],{type:f.type||'application/octet-stream'}),f.name)); row.append(d); L.append(row) } out.append(L) }
+    window.__veil.last=r;
+  }catch(e){ weave(false); const b=el('div','badbox'); b.append(el('b',null,e.message==='senha'?'Senha errada':'Nenhum véu encontrado'), el('span',null,e.message==='senha'?'Existe conteúdo, mas essa senha não abre.':'Essa imagem não tem véu, a senha não é essa, ou a imagem foi recomprimida no caminho.')); out.append(b); sfx('err') }
+});
+
+/* ---------- modos e entrada ---------- */
+function setMode(m){ mode=m; $('#mHide').classList.toggle('on',m==='hide'); $('#mShow').classList.toggle('on',m==='show'); $('#hidePane').hidden=m!=='hide'; $('#showPane').hidden=m!=='show'; $('#mTitle').textContent=m==='hide'?'Esconder':'Revelar'; clearOuts() }
+$('#mHide').addEventListener('click',()=>{ setMode('hide'); sfx('click') }); $('#mShow').addEventListener('click',()=>{ setMode('show'); sfx('click') });
+let pickMode='hide';
+function pickImg(m){ pickMode=m; $('#imgIn').value=''; $('#imgIn').click() }
+$('#dzHide').addEventListener('click',()=>{ sfx('click'); pickImg('hide') }); $('#dzShow').addEventListener('click',()=>{ sfx('click'); pickImg('show') });
+for(const id of ['#dzHide','#dzShow']) $(id).addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); $(id).click() } });
+$('#otherImg').addEventListener('click',()=>pickImg(mode));
+$('#imgIn').addEventListener('change',e=>{ const f=e.target.files[0]; if(f) openImg(f,pickMode) });
+async function openImg(f,m){ if(!$('#gate').hidden){ $('#gate').hidden=true; $('#lab').hidden=false; for(const x of document.querySelectorAll('#stage,#side')) x.classList.add('stg') } setMode(m); await loadImage(f); sfx('done'); if(m==='show') setTimeout(()=>$('#pw2').focus(),100) }
+dropFiles(e=>{ const fs=[...e.dataTransfer.files]; const im=fs.find(f=>/^image\//.test(f.type)); if($('#gate').hidden){ if(im && (!img || mode==='show' || e.clientX<innerWidth-460)) openImg(im,mode); else { for(const f of fs) pays.push(f); paintPays(); updCap() } } else if(im){ const half=e.clientX>innerWidth/2; openImg(im,half?'show':'hide') } }, on=>{ $('#dropov').classList.toggle('on',on&&$('#gate').hidden); for(const id of ['#dzHide','#dzShow']) $(id).classList.toggle('over',on) });
+
+/* ---------- fundo: tecido ondulando ---------- */
+const net=$('#net'), ng=net.getContext('2d'); let NW=0,NH=0,NDPR=1;
+function nresize(){ NDPR=Math.min(2,devicePixelRatio||1); NW=innerWidth; NH=innerHeight; net.width=NW*NDPR; net.height=NH*NDPR }
+nresize(); addEventListener('resize',nresize);
+function draw(now){ requestAnimationFrame(draw); const g=ng, t=RM?0:now/1000; g.setTransform(NDPR,0,0,NDPR,0,0); g.clearRect(0,0,NW,NH);
+  for(let k=0;k<26;k++){ const y0=NH*(k/25); g.beginPath(); for(let x=0;x<=NW;x+=12){ const y=y0+Math.sin(x*.004+t*.5+k*.35)*24+Math.sin(x*.011-t*.3+k)*8; x?g.lineTo(x,y):g.moveTo(x,y) } g.strokeStyle='rgba(201,167,255,'+(.025+.03*Math.sin(k*.7+t*.4)**2).toFixed(3)+')'; g.lineWidth=1; g.stroke() } }
+requestAnimationFrame(draw);
+window.__veil={get img(){return img}, pays};
+}
+</script>
+</body>
+</html>
