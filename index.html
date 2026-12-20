@@ -92,7 +92,7 @@ body{height:auto;min-height:100%;overflow:visible}
 .rail .mk{position:absolute;left:-6px;width:14px;height:1px;background:rgba(236,235,230,.5);cursor:pointer}
 .rail .mk::after{content:'';position:absolute;left:-8px;right:-8px;top:-8px;bottom:-8px}
 .rail .mk span{position:absolute;right:22px;top:-7px;white-space:nowrap;font:600 10px var(--fm);letter-spacing:.1em;color:var(--dim);opacity:0;transform:translateX(6px);transition:opacity .2s,transform .2s;pointer-events:none;background:rgba(7,8,10,.85);padding:2px 6px}
-.rail .mk:hover span,.rail .mk.on span{opacity:1;transform:none}
+.rail .mk:hover span{opacity:1;transform:none}
 .rail .mk.on{background:var(--y);height:2px}
 .rail .mk.on span{color:var(--y)}
 .rail .pct{font:600 10px var(--fm);color:var(--dim);letter-spacing:.06em}
@@ -163,7 +163,7 @@ body::before{content:'';position:fixed;left:0;right:0;top:0;height:62px;z-index:
   <span class="brand"><svg class="mk" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3 57.1 17.5v29L32 61 6.9 46.5v-29Z" fill="none" stroke="var(--y)" stroke-width="5" stroke-linejoin="round"/><path d="M32 18.5 37 23.5 32 28.5 27 23.5Z" fill="#ffe500"/><path d="M24 32.5 29 37.5 24 42.5 19 37.5Z" fill="#ffe500"/><path d="M40 32.5 45 37.5 40 42.5 35 37.5Z" fill="#ffe500"/><path d="M24 37.5h16M28 27l-2.5 6M36 27l2.5 6" fill="none" stroke="#ecebe6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>ASTRA<b>/</b>TOOLS</span></span>
   <span class="hide-s">HANGAR DE FERRAMENTAS · LAMPLIGHTER INDUSTRIES</span>
   <span class="sep"></span>
-  <span class="net hide-s" id="netState">3 FERRAMENTAS ATIVAS</span>
+  <span class="net hide-s" id="netState">4 FERRAMENTAS ATIVAS</span>
   <button class="snd" id="bSnd" type="button" aria-label="Ligar ou desligar sons da interface"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w1" d="M16.5 8.5a5 5 0 0 1 0 7"/><path class="w2" d="M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M16 9l6 6m0-6-6 6"/></svg></button>
   <span id="clock">--:--:--</span>
 </div>
@@ -171,7 +171,7 @@ body::before{content:'';position:fixed;left:0;right:0;top:0;height:62px;z-index:
 <main class="page">
   <section class="hero" id="hero">
     <div>
-      <div class="m dim stg">HANGAR · v1.4.0</div>
+      <div class="m dim stg">HANGAR · v1.5.0</div>
       <h1 class="stg" style="animation-delay:.06s"><span id="h1a">Astra</span> <span class="y" id="h1b">Tools</span></h1>
       <p class="stg" style="animation-delay:.12s">Ferramentas simples e diretas que rodam inteiras no seu navegador. Seus arquivos, chamadas e segredos vão de aparelho para aparelho, sem passar por servidor nosso.</p>
       <div class="chips m stg" style="animation-delay:.18s"><span>sem conta</span><span>sem nuvem</span><span>código aberto no seu GitHub</span><span>PC e celular</span></div>
@@ -181,15 +181,17 @@ body::before{content:'';position:fixed;left:0;right:0;top:0;height:62px;z-index:
         <span class="av" id="opAv"></span>
         <span class="tx"><span>OPERADOR</span><b id="opName">NÃO IDENTIFICADO</b><em id="opHint">IDENTIFICAR ▸</em></span>
       </button>
-      <div class="stat"><span>ATIVAS<b>03</b></span><span>EM OBRA<b id="soonN">05</b></span></div>
+      <div class="stat"><span>FERRAMENTAS ATIVAS<b>04</b></span></div>
     </div>
   </section>
 
 <style>
 /* cartões em 2.5D */
-.bay{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-bottom:46px;perspective:1200px}
+.bay{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px;margin-bottom:46px;perspective:1200px}
 .tool{position:relative;display:flex;flex-direction:column;min-height:400px;padding:30px 28px 24px;text-decoration:none;color:var(--ink);background:linear-gradient(160deg,rgba(22,23,27,.86),rgba(10,11,13,.9));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,26px 100%,0 calc(100% - 26px));transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .2s linear;animation:rise .8s var(--ease) both;outline:none}
-.tool:nth-child(2){animation-delay:.08s}.tool:nth-child(3){animation-delay:.16s}
+.tool:nth-child(2){animation-delay:.08s}.tool:nth-child(3){animation-delay:.16s}.tool:nth-child(4){animation-delay:.24s}
+.tool .nm{font-size:clamp(42px,4.2vw,60px)}
+.tool{padding:28px 24px 22px}
 .tool::before{content:'';position:absolute;inset:0;border:1px solid var(--line2);clip-path:inherit;pointer-events:none;transition:border-color .3s}
 .tool::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.1) 48%,rgba(127,227,255,.06) 52%,transparent 60%);background-size:250% 100%;background-position:150% 0;transition:background-position .9s var(--ease)}
 .tool:hover::after,.tool:focus-visible::after{background-position:-50% 0}
@@ -206,7 +208,7 @@ body::before{content:'';position:fixed;left:0;right:0;top:0;height:62px;z-index:
 .tool .go{margin-top:auto;display:flex;justify-content:space-between;align-items:center;transform:translateZ(30px)}
 .tool .go .btn{pointer-events:none}
 .tool .ver{color:var(--faint)}
-@media(max-width:1000px){.bay{grid-template-columns:1fr}.tool{min-height:0}}
+@media(max-width:1000px){.tool{min-height:0}}
 
 .yard{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
 .soon{position:relative;padding:20px 18px 18px;background:rgba(13,14,17,.55);clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%);animation:rise .8s var(--ease) both}
@@ -230,11 +232,9 @@ body::before{content:'';position:fixed;left:0;right:0;top:0;height:62px;z-index:
 #warp .bar i{display:block;height:100%;width:0;background:var(--y);transition:width .7s var(--ease2)}
 #warp.on .bar i{width:100%}
 </style>
-  <div class="sec m" id="secBay"><span><b>EM OPERAÇÃO</b> · 03</span></div>
+  <div class="sec m" id="secBay"><span><b>EM OPERAÇÃO</b> · 04</span></div>
   <section class="bay" id="bay"></section>
-  <div class="sec m" id="secYard"><span><b>EM OBRA</b> · PRÓXIMAS FERRAMENTAS</span></div>
-  <section class="yard" id="yard"></section>
-  <footer class="foot m" id="foot"><span>ASTRA TOOLS · v1.4.0 · LAMPLIGHTER INDUSTRIES</span><span>Também da Lamplighter: <a id="nebLink" href="#" target="_blank" rel="noopener">Nebulosa Workspace ↗</a></span></footer>
+  <footer class="foot m" id="foot"><span>ASTRA TOOLS · v1.5.0 · LAMPLIGHTER INDUSTRIES</span><span>Também da Lamplighter: <a id="nebLink" href="#" target="_blank" rel="noopener">Nebulosa Workspace ↗</a></span></footer>
 </main>
 <nav class="rail" id="rail" aria-label="Rolagem do hangar">
   <button type="button" id="rUp" aria-label="Subir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 15l6-6 6 6"/></svg></button>
@@ -269,19 +269,14 @@ body::before{content:'';position:fixed;left:0;right:0;top:0;height:62px;z-index:
 const CONFIG = {
   NEBULOSA_URL: 'https://the-lamp-lighter.github.io/nebulosaworkspace/'   // confira o endereço real
 };
-const ICONS = {"vault": "<path d=\"M32 3 57.1 17.5v29L32 61 6.9 46.5v-29Z\" fill=\"#0b0c0e\" stroke=\"#ffe500\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><path d=\"M32 13c1.6 12.4 6.6 17.4 19 19-12.4 1.6-17.4 6.6-19 19-1.6-12.4-6.6-17.4-19-19 12.4-1.6 17.4-6.6 19-19Z\" fill=\"#ffe500\"/>", "link": "<path d=\"M32 3 57.1 17.5v29L32 61 6.9 46.5v-29Z\" fill=\"#0b0c0e\" stroke=\"#ffe500\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><path d=\"M32 25.5 38.5 32 32 38.5 25.5 32Z\" fill=\"#ffe500\"/><path d=\"M22.5 24.5a10.5 10.5 0 0 0 0 15M41.5 24.5a10.5 10.5 0 0 1 0 15M17 19.5a17.5 17.5 0 0 0 0 25M47 19.5a17.5 17.5 0 0 1 0 25\" fill=\"none\" stroke=\"#ffe500\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "drop": "<path d=\"M32 3 57.1 17.5v29L32 61 6.9 46.5v-29Z\" fill=\"#0b0c0e\" stroke=\"#ffe500\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><path d=\"M32 15v20M24.5 28l7.5 7.5 7.5-7.5\" fill=\"none\" stroke=\"#ffe500\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M20 38v7h24v-7\" fill=\"none\" stroke=\"#ecebe6\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "clip": "<path d=\"M32 3 57.1 17.5v29L32 61 6.9 46.5v-29Z\" fill=\"#0b0c0e\" stroke=\"#ffe500\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><path d=\"M21 20h15v19H21Z\" fill=\"none\" stroke=\"#ecebe6\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M28 27h15v19H28Z\" fill=\"none\" stroke=\"#ffe500\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "sync": "<path d=\"M32 3 57.1 17.5v29L32 61 6.9 46.5v-29Z\" fill=\"#0b0c0e\" stroke=\"#ffe500\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"32\" r=\"14\" fill=\"none\" stroke=\"#ffe500\" stroke-width=\"3\" stroke-dasharray=\"60 8\"/><path d=\"M28.5 25.5 39 32l-10.5 6.5Z\" fill=\"#ffe500\"/>", "key": "<path d=\"M32 3 57.1 17.5v29L32 61 6.9 46.5v-29Z\" fill=\"#0b0c0e\" stroke=\"#ffe500\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"27\" r=\"7\" fill=\"none\" stroke=\"#ffe500\" stroke-width=\"3.2\"/><path d=\"M29 33.5 27 45h10l-2-11.5\" fill=\"#ffe500\"/>", "forge": "<path d=\"M32 3 57.1 17.5v29L32 61 6.9 46.5v-29Z\" fill=\"#0b0c0e\" stroke=\"#ffe500\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><path d=\"M32 17 45 28 32 47 19 28Z\" fill=\"none\" stroke=\"#ffe500\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M19 28h26M32 17v30\" fill=\"none\" stroke=\"#ecebe6\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "focus": "<path d=\"M32 3 57.1 17.5v29L32 61 6.9 46.5v-29Z\" fill=\"#0b0c0e\" stroke=\"#ffe500\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><path d=\"M23 17h18M23 47h18\" fill=\"none\" stroke=\"#ecebe6\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M25 17c0 9 14 10 14 15s-14 6-14 15M39 17c0 9-14 10-14 15s14 6 14 15\" fill=\"none\" stroke=\"#ffe500\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "tools": "<path d=\"M32 3 57.1 17.5v29L32 61 6.9 46.5v-29Z\" fill=\"#0b0c0e\" stroke=\"#ffe500\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><path d=\"M32 18.5 37 23.5 32 28.5 27 23.5Z\" fill=\"#ffe500\"/><path d=\"M24 32.5 29 37.5 24 42.5 19 37.5Z\" fill=\"#ffe500\"/><path d=\"M40 32.5 45 37.5 40 42.5 35 37.5Z\" fill=\"#ffe500\"/><path d=\"M24 37.5h16M28 27l-2.5 6M36 27l2.5 6\" fill=\"none\" stroke=\"#ecebe6\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"};
+const ICONS = {"vault": "<path d=\"M32 3 57.1 17.5v29L32 61 6.9 46.5v-29Z\" fill=\"#0b0c0e\" stroke=\"#ffe500\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><path d=\"M32 13c1.6 12.4 6.6 17.4 19 19-12.4 1.6-17.4 6.6-19 19-1.6-12.4-6.6-17.4-19-19 12.4-1.6 17.4-6.6 19-19Z\" fill=\"#ffe500\"/>", "link": "<path d=\"M32 3 57.1 17.5v29L32 61 6.9 46.5v-29Z\" fill=\"#0b0c0e\" stroke=\"#ffe500\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><path d=\"M32 25.5 38.5 32 32 38.5 25.5 32Z\" fill=\"#ffe500\"/><path d=\"M22.5 24.5a10.5 10.5 0 0 0 0 15M41.5 24.5a10.5 10.5 0 0 1 0 15M17 19.5a17.5 17.5 0 0 0 0 25M47 19.5a17.5 17.5 0 0 1 0 25\" fill=\"none\" stroke=\"#ffe500\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "drop": "<path d=\"M32 3 57.1 17.5v29L32 61 6.9 46.5v-29Z\" fill=\"#0b0c0e\" stroke=\"#ffe500\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><path d=\"M32 15v20M24.5 28l7.5 7.5 7.5-7.5\" fill=\"none\" stroke=\"#ffe500\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M20 38v7h24v-7\" fill=\"none\" stroke=\"#ecebe6\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "clip": "<path d=\"M32 3 57.1 17.5v29L32 61 6.9 46.5v-29Z\" fill=\"#0b0c0e\" stroke=\"#ffe500\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><path d=\"M21 20h15v19H21Z\" fill=\"none\" stroke=\"#ecebe6\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M28 27h15v19H28Z\" fill=\"none\" stroke=\"#ffe500\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "sync": "<path d=\"M32 3 57.1 17.5v29L32 61 6.9 46.5v-29Z\" fill=\"#0b0c0e\" stroke=\"#ffe500\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"32\" r=\"14\" fill=\"none\" stroke=\"#ffe500\" stroke-width=\"3\" stroke-dasharray=\"60 8\"/><path d=\"M28.5 25.5 39 32l-10.5 6.5Z\" fill=\"#ffe500\"/>", "key": "<path d=\"M32 3 57.1 17.5v29L32 61 6.9 46.5v-29Z\" fill=\"#0b0c0e\" stroke=\"#ffe500\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"27\" r=\"7\" fill=\"none\" stroke=\"#ffe500\" stroke-width=\"3.2\"/><path d=\"M29 33.5 27 45h10l-2-11.5\" fill=\"#ffe500\"/>", "forge": "<path d=\"M32 3 57.1 17.5v29L32 61 6.9 46.5v-29Z\" fill=\"#0b0c0e\" stroke=\"#ffe500\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><path d=\"M32 17 45 28 32 47 19 28Z\" fill=\"none\" stroke=\"#ffe500\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M19 28h26M32 17v30\" fill=\"none\" stroke=\"#ecebe6\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "focus": "<path d=\"M32 3 57.1 17.5v29L32 61 6.9 46.5v-29Z\" fill=\"#0b0c0e\" stroke=\"#ffe500\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><path d=\"M23 17h18M23 47h18\" fill=\"none\" stroke=\"#ecebe6\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M25 17c0 9 14 10 14 15s-14 6-14 15M39 17c0 9-14 10-14 15s14 6 14 15\" fill=\"none\" stroke=\"#ffe500\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "ray": "<path d=\"M32 3 57.1 17.5v29L32 61 6.9 46.5v-29Z\" fill=\"#0b0c0e\" stroke=\"#ffe500\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"31\" r=\"10.5\" fill=\"none\" stroke=\"#ffe500\" stroke-width=\"3.2\"/><path d=\"M32 26.5 36.5 31 32 35.5 27.5 31Z\" fill=\"#ffe500\"/><path d=\"M15 31h7M42 31h7\" fill=\"none\" stroke=\"#ecebe6\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M39.5 38.5 45 44\" fill=\"none\" stroke=\"#ffe500\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "tools": "<path d=\"M32 3 57.1 17.5v29L32 61 6.9 46.5v-29Z\" fill=\"#0b0c0e\" stroke=\"#ffe500\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><path d=\"M32 18.5 37 23.5 32 28.5 27 23.5Z\" fill=\"#ffe500\"/><path d=\"M24 32.5 29 37.5 24 42.5 19 37.5Z\" fill=\"#ffe500\"/><path d=\"M40 32.5 45 37.5 40 42.5 35 37.5Z\" fill=\"#ffe500\"/><path d=\"M24 37.5h16M28 27l-2.5 6M36 27l2.5 6\" fill=\"none\" stroke=\"#ecebe6\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"};
 const TOOLS = [
   {id:'vault', code:'AT-01', kind:'COFRE', name:'Vault', href:'apps/vault/', desc:'Guarda arquivos num único arquivo .astrv criptografado em cascata. Abre só depois da verificação em várias etapas.', feats:['AES-256 + XChaCha20','senha · arquivo-chave · passkey','constelação 3D dos arquivos'], ver:'v1.0'},
   {id:'link', code:'AT-02', kind:'CHAMADAS', name:'Link', href:'apps/link/', desc:'Chamadas de voz e vídeo com compartilhamento de tela. Cria-se um canal, manda-se o código, e até 8 pessoas entram.', feats:['áudio · câmera · tela','até 8 operadores','mapa de curvas de nível'], ver:'v1.0'},
-  {id:'drop', code:'AT-03', kind:'TRANSFERÊNCIA', name:'Drop', href:'apps/drop/', desc:'Manda arquivos direto entre aparelhos, de qualquer tipo e tamanho, por código, link ou QR code. Sem nuvem no meio.', feats:['PC ⇄ celular por QR','vários arquivos de uma vez','velocidade em tempo real'], ver:'v1.0'}
+  {id:'drop', code:'AT-03', kind:'TRANSFERÊNCIA', name:'Drop', href:'apps/drop/', desc:'Manda arquivos direto entre aparelhos, de qualquer tipo e tamanho, por código, link ou QR code. Sem nuvem no meio.', feats:['PC ⇄ celular por QR','vários arquivos de uma vez','velocidade em tempo real'], ver:'v1.0'},
+  {id:'ray', code:'AT-04', kind:'RAIO-X', name:'Ray', href:'apps/ray/', desc:'Mostra o que um arquivo é por dentro: o tipo real, o que está escondido e se alguém mexeu. Nada sai do seu aparelho.', feats:['tipo real · impressão digital','GPS e dados escondidos','sem rede, 100% local'], ver:'v1.0'}
 ];
-const SOON = [
-  {id:'clip', name:'Clip', desc:'Área de transferência entre PC e celular.'},
-  {id:'sync', name:'Sync', desc:'Assistir vídeos juntos, sincronizados.'},
-  {id:'key', name:'Key', desc:'Gerador de senhas e frases-senha.'},
-  {id:'forge', name:'Forge', desc:'Converte e comprime imagens no navegador.'},
-  {id:'focus', name:'Focus', desc:'Timer de foco com sons de ambiente.'}
-];
+
 const $=s=>document.querySelector(s);
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function recall(k){ try{ return JSON.parse(localStorage.getItem(k)) }catch(e){ return null } }
@@ -326,7 +321,6 @@ scramble($('#h1a'),'Astra',800); scramble($('#h1b'),'Tools',900);
 /* cartões */
 const svg=(k,cls)=>'<svg class="'+cls+'" viewBox="0 0 64 64" aria-hidden="true">'+ICONS[k]+'</svg>';
 $('#bay').innerHTML=TOOLS.map(t=>'<a class="tool" href="'+t.href+'" data-id="'+t.id+'"><div class="hazard"></div><div class="top m"><span>'+t.code+' · '+t.kind+'</span><span class="ver">'+t.ver+'</span></div>'+svg(t.id,'ic')+'<div class="pre">ASTRA</div><div class="nm">'+t.name+'</div><p>'+t.desc+'</p><ul>'+t.feats.map(f=>'<li>'+f+'</li>').join('')+'</ul><div class="go"><span class="m dim">apps/'+t.id+'/</span><span class="btn pri">Abrir ▸</span></div></a>').join('');
-$('#yard').innerHTML=SOON.map((t,i)=>'<div class="soon" style="animation-delay:'+(.3+i*.06)+'s"><span class="tag">EM OBRA</span>'+svg(t.id,'ic')+'<div class="nm">'+t.name+'</div><p>'+t.desc+'</p></div>').join('');
 for(const el of document.querySelectorAll('.tool')){
   el.addEventListener('pointermove',e=>{ if(RM) return; const b=el.getBoundingClientRect(); const x=(e.clientX-b.left)/b.width-.5, y=(e.clientY-b.top)/b.height-.5; el.style.setProperty('--ry',(x*12).toFixed(2)+'deg'); el.style.setProperty('--rx',(-y*10).toFixed(2)+'deg') });
   el.addEventListener('pointerleave',()=>{ el.style.setProperty('--ry','0deg'); el.style.setProperty('--rx','0deg') });
@@ -343,7 +337,7 @@ addEventListener('pageshow',()=>$('#warp').classList.remove('on'));
 /* trilho de rolagem */
 {
   const de=document.documentElement, trk=$('#trk'), th=$('#thumb'), rail=$('#rail'), more=$('#more');
-  const SECS=[['hero','HANGAR'],['secBay','EM OPERAÇÃO'],['secYard','EM OBRA']];
+  const SECS=[['hero','HANGAR'],['secBay','EM OPERAÇÃO']];
   const marks=SECS.map(([id,l])=>{ const m=document.createElement('i'); m.className='mk'; m.innerHTML='<span>'+l+'</span>'; m.addEventListener('click',e=>{ e.stopPropagation(); go(id) }); trk.appendChild(m); return m });
   function go(id){ const el=document.getElementById(id); const y=id==='hero'?0:el.getBoundingClientRect().top+scrollY-80; scrollTo({top:y}); sfx('tick') }
   function max(){ return Math.max(0,de.scrollHeight-innerHeight) }
@@ -368,38 +362,51 @@ addEventListener('pageshow',()=>$('#warp').classList.remove('on'));
   more.addEventListener('click',()=>go('secBay'));
 }
 
-/* fundo: piso de hexágonos em perspectiva (cobre a largura toda e some suave nas bordas) */
+/* fundo: painéis industriais, planeta em arco e grade técnica (estilo Endfield) */
 const net=$('#net'), ng=net.getContext('2d'); let NW=0,NH=0,NDPR=1;
 function nresize(){ NDPR=Math.min(2,devicePixelRatio||1); NW=innerWidth; NH=innerHeight; net.width=NW*NDPR; net.height=NH*NDPR }
 nresize(); addEventListener('resize',nresize);
 let tx=0,ty=0,px=0,py=0; addEventListener('pointermove',e=>{ tx=e.clientX/innerWidth-.5; ty=e.clientY/innerHeight-.5 });
-const lit=new Map(); const B=14;
+let seed=7; const rnd=()=>{ seed=(seed*16807)%2147483647; return seed/2147483647 };
+const CODES=['SEC-04','AT/OPS','N-17','HGR-02','BAY 03','LMP-IND','CTRL-9','DCK-11','GRID-A','R-207'];
+const PANELS=Array.from({length:11},(_,i)=>({x:rnd(), y:rnd()*1.3, w:.10+rnd()*.20, h:.10+rnd()*.24, z:.25+rnd()*.75, lab:CODES[i%CODES.length], hz:rnd()<.45, sp:.004+rnd()*.008, lit:0}));
+function chamfer(g,x,y,w,h,c){ g.beginPath(); g.moveTo(x,y); g.lineTo(x+w-c,y); g.lineTo(x+w,y+c); g.lineTo(x+w,y+h); g.lineTo(x+c,y+h); g.lineTo(x,y+h-c); g.closePath() }
 function draw(now){
   requestAnimationFrame(draw);
-  const g=ng; g.setTransform(NDPR,0,0,NDPR,0,0); g.clearRect(0,0,NW,NH);
+  const g=ng, t=now/1000; g.setTransform(NDPR,0,0,NDPR,0,0); g.clearRect(0,0,NW,NH);
   px+=(tx-px)*.04; py+=(ty-py)*.04;
-  const t=now/1000, S=42, RH=Math.sqrt(3)*S, f=NH*.95, camH=150, horizon=NH*.30+py*16, cx=NW/2+px*50;
-  const zN=70, zF=2200, scroll=RM?0:(t*18)%RH;
-  const paths=Array.from({length:B},()=>new Path2D()), glowP=new Path2D();
-  const halfW=(NW*.6)*zF/f, cols=Math.ceil(halfW/(1.5*S))+1, rows=Math.ceil((zF-zN)/RH)+2;
-  if(Math.random()<.05) lit.set(((Math.random()*20-10)|0)+','+((Math.random()*14+1)|0),now);
-  for(let r=0;r<rows;r++) for(let c=-cols;c<=cols;c++){
-    const x=c*1.5*S, z=zN+r*RH+((c&1)?RH/2:0)-scroll;
-    if(z-S<zN*.6 || z>zF) continue;
-    const sx=cx+x*f/z; if(sx<-200||sx>NW+200) continue;
-    const depth=Math.min(1,(zF-z)/(zF*.55))*Math.min(1,(z-zN*.6)/120);
-    const side=Math.max(0,1-Math.pow(Math.abs(sx-cx)/(NW*.62),2.2));
-    const a=depth*side; if(a<.03) continue;
-    const pp=new Path2D();
-    for(let i=0;i<6;i++){ const ang=i*Math.PI/3, hx=x+Math.cos(ang)*S*.9, hz=z+Math.sin(ang)*S*.9; const X=cx+hx*f/hz, Y=horizon+camH*f/hz; i?pp.lineTo(X,Y):pp.moveTo(X,Y) }
-    pp.closePath();
-    const k=c+','+r, lt=lit.get(k), gl=lt?Math.max(0,1-(now-lt)/2400):0;
-    if(lt&&!gl) lit.delete(k);
-    if(gl){ g.fillStyle='rgba(255,229,0,'+(gl*.10*a).toFixed(3)+')'; g.fill(pp); g.strokeStyle='rgba(255,229,0,'+(gl*.7*a).toFixed(3)+')'; g.stroke(pp) }
-    else paths[Math.min(B-1,(a*B)|0)].addPath(pp);
-  }
+  // grade de pontos
+  const st=28, ox=(-px*14)%st, oy=(-py*10)%st; g.fillStyle='rgba(236,235,230,.07)';
+  for(let x=ox;x<NW;x+=st) for(let y=oy;y<NH;y+=st) g.fillRect(x,y,1.2,1.2);
+  // planeta em arco no canto
+  const R=Math.max(NH,NW*.6)*.95, cx=NW*.86-px*30, cy=NH*1.28-py*16;
+  g.save(); g.beginPath(); g.arc(cx,cy,R,0,Math.PI*2); g.clip();
+  const pg=g.createRadialGradient(cx-R*.3,cy-R*.6,R*.1,cx,cy,R); pg.addColorStop(0,'rgba(236,235,230,.05)'); pg.addColorStop(1,'rgba(236,235,230,.0)'); g.fillStyle=pg; g.fillRect(cx-R,cy-R,R*2,R*2);
   g.lineWidth=1;
-  for(let i=0;i<B;i++){ g.strokeStyle='rgba(236,235,230,'+(((i+.5)/B)*.13).toFixed(3)+')'; g.stroke(paths[i]) }
+  for(let i=0;i<10;i++){ const ph=(RM?0:t*.03)+i*Math.PI/10; const rx=Math.abs(Math.cos(ph))*R; g.strokeStyle='rgba(236,235,230,'+(.03+.04*Math.abs(Math.sin(ph))).toFixed(3)+')'; g.beginPath(); g.ellipse(cx,cy,rx,R,0,0,Math.PI*2); g.stroke() }
+  for(let k=1;k<9;k++){ const l=k*Math.PI/18, y=cy-R*Math.sin(l), hw=R*Math.cos(l); g.strokeStyle='rgba(236,235,230,.045)'; g.beginPath(); g.moveTo(cx-hw,y); g.lineTo(cx+hw,y); g.stroke() }
+  g.restore();
+  g.strokeStyle='rgba(236,235,230,.16)'; g.beginPath(); g.arc(cx,cy,R,Math.PI,Math.PI*2); g.stroke();
+  for(let a=Math.PI;a<Math.PI*2;a+=Math.PI/90){ const big=Math.round((a-Math.PI)/(Math.PI/90))%10===0, L=big?14:6; g.strokeStyle='rgba(236,235,230,'+(big?.22:.1)+')'; g.beginPath(); g.moveTo(cx+Math.cos(a)*(R+4),cy+Math.sin(a)*(R+4)); g.lineTo(cx+Math.cos(a)*(R+4+L),cy+Math.sin(a)*(R+4+L)); g.stroke() }
+  const a0=Math.PI+((RM?.5:t*.04)%1)*Math.PI; g.strokeStyle='rgba(255,229,0,.55)'; g.lineWidth=2; g.beginPath(); g.arc(cx,cy,R+2,a0,a0+.22); g.stroke(); g.lineWidth=1;
+  const mx=cx+Math.cos(a0)*(R+30), my=cy+Math.sin(a0)*(R+30); g.fillStyle='rgba(255,229,0,.6)'; g.font='600 10px "JetBrains Mono",monospace'; g.fillText('ÓRBITA '+String(Math.floor(((a0-Math.PI)/Math.PI)*180)).padStart(3,'0')+'°', mx+6, my);
+  // linhas de medição em diagonal
+  g.strokeStyle='rgba(236,235,230,.06)'; g.beginPath(); g.moveTo(-50,NH*.78+py*20); g.lineTo(NW*.7,NH*.18+py*20); g.stroke();
+  for(let i=0;i<=24;i++){ const f=i/24, x=-50+f*(NW*.7+50), y=NH*.78+py*20+f*(NH*.18-NH*.78); g.beginPath(); g.moveTo(x,y); g.lineTo(x+(i%4?4:9),y+(i%4?4:9)); g.stroke() }
+  // painéis flutuando em profundidade
+  for(const p of PANELS){
+    p.y -= RM?0:p.sp*.016; if(p.y< -0.4){ p.y=1.15; p.x=rnd() }
+    if(!p.lit && Math.random()<.0008) p.lit=now; const gl=p.lit? Math.max(0,1-(now-p.lit)/2600):0; if(p.lit&&!gl) p.lit=0;
+    const w=p.w*NW*.7*p.z+60, h=p.h*NH*p.z+40, x=p.x*NW - w/2 - px*70*p.z, y=p.y*NH - py*40*p.z, c=10+12*p.z;
+    chamfer(g,x,y,w,h,c); g.fillStyle='rgba(236,235,230,'+(.012+.02*p.z).toFixed(3)+')'; g.fill();
+    g.strokeStyle= gl ? 'rgba(255,229,0,'+(.15+gl*.4).toFixed(3)+')' : 'rgba(236,235,230,'+(.04+.08*p.z).toFixed(3)+')'; g.stroke();
+    g.fillStyle='rgba(236,235,230,'+(.12+.2*p.z).toFixed(3)+')'; g.font='500 '+Math.round(8+3*p.z)+'px "JetBrains Mono",monospace'; g.fillText(p.lab, x+12, y+18);
+    g.fillRect(x+12, y+26, 22*p.z+10, 1);
+    if(p.hz){ g.save(); chamfer(g,x,y,w,h,c); g.clip(); g.fillStyle='rgba(255,229,0,'+(.12+.25*p.z).toFixed(3)+')'; for(let k=0;k<6;k++){ g.beginPath(); g.moveTo(x+k*10,y+h); g.lineTo(x+k*10+5,y+h); g.lineTo(x+k*10+11,y+h-6); g.lineTo(x+k*10+6,y+h-6); g.fill() } g.restore() }
+    g.strokeStyle='rgba(236,235,230,'+(.1+.15*p.z).toFixed(3)+')'; g.beginPath(); g.moveTo(x+w-18,y+h-6); g.lineTo(x+w-6,y+h-6); g.lineTo(x+w-6,y+h-18); g.stroke();
+  }
+  // faixa de luz passando de vez em quando
+  if(!RM){ const k=(t%9)/9; if(k<.35){ const x=-NW*.3+k/.35*NW*1.6; const lg=g.createLinearGradient(x-120,0,x+120,0); lg.addColorStop(0,'rgba(236,235,230,0)'); lg.addColorStop(.5,'rgba(236,235,230,.035)'); lg.addColorStop(1,'rgba(236,235,230,0)'); g.save(); g.transform(1,0,-.4,1,0,0); g.fillStyle=lg; g.fillRect(x-120,0,240,NH); g.restore() } }
 }
 requestAnimationFrame(draw);
 }

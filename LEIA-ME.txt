@@ -1,4 +1,4 @@
-ASTRA TOOLS v1.4.0 — Lamplighter Industries
+ASTRA TOOLS v1.5.0 — Lamplighter Industries
 
 COMO PUBLICAR (GitHub Pages)
 1. Repositório  astra-tools
@@ -10,6 +10,7 @@ FERRAMENTAS
 apps/vault/  Astra Vault (seu V4; só ganhou o botão "Hangar" — o código protegido não foi tocado)
 apps/link/   Astra Link
 apps/drop/   Astra Drop
+apps/ray/    Astra Ray — raio-X de arquivos (sem rede: bloqueia qualquer conexão por regra de segurança)
 
 PERFIL DO OPERADOR
 Clique no cartão "Operador" no hangar. Nome e foto ficam salvos só no navegador e preenchem o Link e o Drop.
