@@ -205,7 +205,7 @@ textarea.inp{height:auto;min-height:110px;padding:12px 14px;resize:vertical;font
 
 <section class="screen" id="gate">
   <div class="gate">
-    <div class="m dim stg">COMPARADOR DE VERSÕES · LAMPLIGHTER INDUSTRIES</div>
+    <div class="m dim stg">COMPARADOR DE VERSÕES · LAMP LIGHTER</div>
     <h1 class="stg" style="animation-delay:.06s"><span id="h1a">Astra</span> <span class="y" id="h1b">Delta</span></h1>
     <p class="sub stg" style="animation-delay:.1s">Duas versões de uma imagem, texto, código ou qualquer arquivo. O Delta mostra exatamente o que mudou: pixel, linha ou byte.</p>
     <div class="slots stg" style="animation-delay:.16s">
@@ -429,5 +429,6 @@ bg.f=0; requestAnimationFrame(bg);
 window.__delta={S,get K(){return K},get stat(){return stat},get TX(){return TX},get BN(){return BN},setSlot};
 }
 </script>
+<script>/* link Lamp Lighter */(()=>{const U='https://the-lamp-lighter.github.io/LampLighter/',R=/(Lamp ?Lighter)/i;function f(){const w=document.createTreeWalker(document.body,4),l=[];let n;while(n=w.nextNode())if(R.test(n.data)&&!n.parentElement.closest('a,script,style,textarea,option,title,svg,[contenteditable]'))l.push(n);for(const t of l){const s=document.createDocumentFragment();t.data.split(R).forEach((p,i)=>{if(i%2){const a=document.createElement('a');a.href=U;a.target='_blank';a.rel='noopener';a.textContent='Lamp Lighter';a.style.cssText='color:inherit;text-decoration:underline';s.append(a)}else s.append(p)});t.replaceWith(s)}}let q;const o=()=>{f();new MutationObserver(()=>{clearTimeout(q);q=setTimeout(f,150)}).observe(document.body,{childList:true,subtree:true,characterData:true})};document.body?o():addEventListener('DOMContentLoaded',o)})()</script>
 </body>
 </html>

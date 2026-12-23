@@ -195,7 +195,7 @@ textarea.inp{height:auto;min-height:110px;padding:12px 14px;resize:vertical;font
 
 <section class="screen" id="gate">
   <div class="gate">
-    <div class="m dim stg">LEVANTAMENTO TOPOGRÁFICO · LAMPLIGHTER INDUSTRIES</div>
+    <div class="m dim stg">LEVANTAMENTO TOPOGRÁFICO · LAMP LIGHTER</div>
     <h1 class="stg" style="animation-delay:.06s"><span id="h1a">Astra</span> <span class="y" id="h1b">Survey</span></h1>
     <p class="sub stg" style="animation-delay:.1s">Solte uma pasta e ela vira terreno: cada subpasta é uma região, arquivos pesados são montanhas. Encontre o que ocupa espaço, o que está repetido e o que ficou esquecido.</p>
     <div class="dz pick stg" id="dz" tabindex="0" role="button" aria-label="Escolher pasta para mapear" style="animation-delay:.16s">
@@ -461,5 +461,6 @@ bg.f=0; requestAnimationFrame(bg);
 window.__survey={get root(){return root}, get scope(){return scope}, get dups(){return dupGroups}, get done(){return dupDone}, setScope, regions:()=>regions};
 }
 </script>
+<script>/* link Lamp Lighter */(()=>{const U='https://the-lamp-lighter.github.io/LampLighter/',R=/(Lamp ?Lighter)/i;function f(){const w=document.createTreeWalker(document.body,4),l=[];let n;while(n=w.nextNode())if(R.test(n.data)&&!n.parentElement.closest('a,script,style,textarea,option,title,svg,[contenteditable]'))l.push(n);for(const t of l){const s=document.createDocumentFragment();t.data.split(R).forEach((p,i)=>{if(i%2){const a=document.createElement('a');a.href=U;a.target='_blank';a.rel='noopener';a.textContent='Lamp Lighter';a.style.cssText='color:inherit;text-decoration:underline';s.append(a)}else s.append(p)});t.replaceWith(s)}}let q;const o=()=>{f();new MutationObserver(()=>{clearTimeout(q);q=setTimeout(f,150)}).observe(document.body,{childList:true,subtree:true,characterData:true})};document.body?o():addEventListener('DOMContentLoaded',o)})()</script>
 </body>
 </html>

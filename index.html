@@ -161,7 +161,7 @@ body::before{content:'';position:fixed;left:0;right:0;top:0;height:62px;z-index:
 <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <div class="topstrip m">
   <span class="brand"><svg class="mk" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3 57.1 17.5v29L32 61 6.9 46.5v-29Z" fill="none" stroke="var(--y)" stroke-width="5" stroke-linejoin="round"/><path d="M32 18.5 37 23.5 32 28.5 27 23.5Z" fill="#ffe500"/><path d="M24 32.5 29 37.5 24 42.5 19 37.5Z" fill="#ffe500"/><path d="M40 32.5 45 37.5 40 42.5 35 37.5Z" fill="#ffe500"/><path d="M24 37.5h16M28 27l-2.5 6M36 27l2.5 6" fill="none" stroke="#ecebe6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>ASTRA<b>/</b>TOOLS</span></span>
-  <span class="hide-s">HANGAR DE FERRAMENTAS · LAMPLIGHTER INDUSTRIES</span>
+  <span class="hide-s">HANGAR DE FERRAMENTAS · LAMP LIGHTER</span>
   <span class="sep"></span>
   <span class="net hide-s" id="netState">7 FERRAMENTAS ATIVAS</span>
   <button class="snd" id="bSnd" type="button" aria-label="Ligar ou desligar sons da interface"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w1" d="M16.5 8.5a5 5 0 0 1 0 7"/><path class="w2" d="M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M16 9l6 6m0-6-6 6"/></svg></button>
@@ -234,7 +234,7 @@ body::before{content:'';position:fixed;left:0;right:0;top:0;height:62px;z-index:
 </style>
   <div class="sec m" id="secBay"><span><b>EM OPERAÇÃO</b> · 07</span></div>
   <section class="bay" id="bay"></section>
-  <footer class="foot m" id="foot"><span>ASTRA TOOLS · v1.6.0 · LAMPLIGHTER INDUSTRIES</span><span>Também da Lamplighter: <a id="nebLink" href="#" target="_blank" rel="noopener">Nebulosa Workspace ↗</a></span></footer>
+  <footer class="foot m" id="foot"><span>ASTRA TOOLS · v1.6.0 · LAMP LIGHTER</span><span>Também da Lamp Lighter: <a id="nebLink" href="#" target="_blank" rel="noopener">Nebulosa Workspace ↗</a></span></footer>
 </main>
 <nav class="rail" id="rail" aria-label="Rolagem do hangar">
   <button type="button" id="rUp" aria-label="Subir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 15l6-6 6 6"/></svg></button>
@@ -414,5 +414,6 @@ function draw(now){
 requestAnimationFrame(draw);
 }
 </script>
+<script>/* link Lamp Lighter */(()=>{const U='https://the-lamp-lighter.github.io/LampLighter/',R=/(Lamp ?Lighter)/i;function f(){const w=document.createTreeWalker(document.body,4),l=[];let n;while(n=w.nextNode())if(R.test(n.data)&&!n.parentElement.closest('a,script,style,textarea,option,title,svg,[contenteditable]'))l.push(n);for(const t of l){const s=document.createDocumentFragment();t.data.split(R).forEach((p,i)=>{if(i%2){const a=document.createElement('a');a.href=U;a.target='_blank';a.rel='noopener';a.textContent='Lamp Lighter';a.style.cssText='color:inherit;text-decoration:underline';s.append(a)}else s.append(p)});t.replaceWith(s)}}let q;const o=()=>{f();new MutationObserver(()=>{clearTimeout(q);q=setTimeout(f,150)}).observe(document.body,{childList:true,subtree:true,characterData:true})};document.body?o():addEventListener('DOMContentLoaded',o)})()</script>
 </body>
 </html>
